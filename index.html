@@ -840,6 +840,37 @@
       transform: scale(0.985);
     }
 
+    .meal-preset-row {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+    }
+
+    .meal-preset-row .quick-meal-btn {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .meal-preset-del {
+      min-width: 40px;
+      border-radius: 14px;
+      background: rgba(244, 63, 94, 0.1);
+      border: 1px solid rgba(244, 63, 94, 0.25);
+      color: #FDA4AF;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .meal-preset-del:active {
+      background: rgba(244, 63, 94, 0.22);
+      transform: scale(0.95);
+    }
+
     /* ==================== FORMS & GRIDS ==================== */
     .field-group {
       margin-bottom: 14px;
@@ -1114,6 +1145,200 @@
       height: 190px;
       display: block;
     }
+
+    /* ==================== OPTIONAL CLOUD SYNC UI ==================== */
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    .badge-danger {
+      background: var(--danger-dim);
+      color: #FDA4AF;
+      border: 1px solid rgba(244, 63, 94, 0.34);
+    }
+
+    .sync-pill {
+      padding: 0 9px;
+      gap: 5px;
+      font-size: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    #header-goal-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 460px) {
+      .header-tools {
+        gap: 5px;
+      }
+      .header-tools .glass-pill-btn {
+        padding: 0 9px;
+        font-size: 10px;
+        min-height: 34px;
+      }
+      .header-tools .sync-pill {
+        padding: 0 8px;
+      }
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--text-muted);
+    }
+
+    .sync-pill.sync-synced {
+      background: var(--recovery-dim);
+      border-color: var(--recovery-border);
+      color: var(--recovery-bright);
+    }
+    .sync-pill.sync-synced .sync-dot {
+      background: var(--recovery-emerald);
+      box-shadow: 0 0 8px var(--recovery-emerald);
+    }
+
+    .sync-pill.sync-syncing {
+      background: var(--strain-dim);
+      border-color: var(--strain-border);
+      color: var(--strain-cyan);
+    }
+    .sync-pill.sync-syncing .sync-dot {
+      background: var(--strain-cyan);
+      box-shadow: 0 0 8px var(--strain-cyan);
+      animation: apex-sync-pulse 1.1s ease-in-out infinite;
+    }
+
+    .sync-pill.sync-offline {
+      background: var(--fuel-dim);
+      border-color: var(--fuel-border);
+      color: var(--fuel-champagne);
+    }
+    .sync-pill.sync-offline .sync-dot {
+      background: var(--fuel-gold);
+      box-shadow: 0 0 8px var(--fuel-gold);
+    }
+
+    .sync-pill.sync-error {
+      background: var(--danger-dim);
+      border-color: rgba(244, 63, 94, 0.36);
+      color: #FDA4AF;
+    }
+    .sync-pill.sync-error .sync-dot {
+      background: var(--danger-rose);
+      box-shadow: 0 0 8px var(--danger-rose);
+    }
+
+    @keyframes apex-sync-pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+
+    .cloud-banner {
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: rgba(11, 13, 17, 0.78);
+      border: 1px solid var(--border-specular);
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .cloud-banner strong {
+      color: var(--text-primary);
+    }
+
+    .cloud-banner.banner-info {
+      background: var(--strain-dim);
+      border-color: var(--strain-border);
+      color: #BAE6FD;
+    }
+
+    .cloud-banner.banner-success {
+      background: var(--recovery-dim);
+      border-color: var(--recovery-border);
+      color: var(--recovery-bright);
+    }
+
+    .cloud-banner.banner-error {
+      background: var(--danger-dim);
+      border-color: rgba(244, 63, 94, 0.34);
+      color: #FDA4AF;
+    }
+
+    .cloud-controls-disabled {
+      opacity: 0.5;
+    }
+
+    .cloud-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0;
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .cloud-divider::before,
+    .cloud-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-specular);
+    }
+
+    .cloud-oauth-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cloud-account-box {
+      padding: 13px 15px;
+      background: rgba(11, 13, 17, 0.78);
+      border: 1px solid var(--border-specular);
+      border-radius: 16px;
+      margin-bottom: 12px;
+    }
+
+    .cloud-account-email {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      word-break: break-all;
+    }
+
+    .cloud-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-specular);
+      font-size: 11px;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+
+    .cloud-offline-note {
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      text-align: center;
+      line-height: 1.45;
+    }
   </style>
 </head>
 <body>
@@ -1141,6 +1366,9 @@
       </div>
 
       <div class="header-tools">
+        <button id="header-sync-pill" class="glass-pill-btn sync-pill hidden" onclick="switchTab('settings')" title="Cloud Sync Status" aria-label="Cloud Sync Status">
+          <span class="sync-dot"></span><span id="header-sync-label">Synced</span>
+        </button>
         <button id="wakelock-btn" class="glass-pill-btn" onclick="toggleWakeLock()" title="Keep Screen Awake">
           <span>◉</span><span id="wakelock-label">Awake</span>
         </button>
@@ -1497,6 +1725,80 @@
 
     <!-- ==================== TAB 5: PROFILE (SETTINGS & PORTABILITY) ==================== -->
     <section id="view-settings" class="hidden">
+      <!-- Account & Optional Cloud Sync -->
+      <div id="cloud-sync-card" class="glass-card">
+        <div class="card-header">
+          <div>
+            <div class="micro-label" style="margin-bottom:3px;">Optional Cloud Backup</div>
+            <h2 class="section-title">Account &amp; Cloud Sync</h2>
+            <p id="cloud-card-subtitle" class="section-sub">Sync workouts, macros &amp; biometrics across devices</p>
+          </div>
+          <span id="cloud-status-badge" class="bio-badge badge-muted">Not Configured</span>
+        </div>
+
+        <div id="cloud-not-configured-banner" class="cloud-banner">
+          <strong>Cloud sync not configured yet</strong>
+          <div style="margin-top:3px;">Paste your Supabase Project URL and anon key into <span class="mono">window.APEX_CLOUD_CONFIG</span> to enable optional sync.</div>
+        </div>
+
+        <div id="cloud-auth-feedback" class="cloud-banner hidden" role="status" aria-live="polite"></div>
+
+        <!-- Signed-out View -->
+        <div id="cloud-signed-out-view">
+          <div id="cloud-signed-out-controls">
+            <div class="field-group" style="margin-bottom:10px;">
+              <label class="field-label" for="cloud-email-input">Email Address</label>
+              <input type="email" id="cloud-email-input" class="text-input" placeholder="you@example.com" autocomplete="email" onkeydown="if(event.key==='Enter'){event.preventDefault();cloudSignInEmail();}" />
+            </div>
+            <button id="cloud-email-btn" class="btn btn-strain btn-full" onclick="cloudSignInEmail()">
+              Email me a sign-in link
+            </button>
+
+            <div class="cloud-divider"><span>or</span></div>
+
+            <div class="cloud-oauth-stack">
+              <button id="cloud-google-btn" class="btn btn-glass btn-full" onclick="cloudSignInOAuth('google')">
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M21.8 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.5c-.2 1.3-1 2.4-2.1 3.1v2.6h3.4c2-1.8 3-4.5 3-7.6z"/>
+                  <path fill="#34A853" d="M12 22c2.8 0 5.1-.9 6.8-2.5l-3.4-2.6c-.9.6-2.1 1-3.4 1-2.6 0-4.9-1.8-5.7-4.2H2.8v2.7C4.5 19.7 8 22 12 22z"/>
+                  <path fill="#FBBC05" d="M6.3 13.7c-.2-.6-.3-1.2-.3-1.7s.1-1.2.3-1.7V7.6H2.8C2.1 9 1.7 10.4 1.7 12s.4 3 1.1 4.4l3.5-2.7z"/>
+                  <path fill="#EA4335" d="M12 6.1c1.5 0 2.9.5 3.9 1.5l2.9-2.9C17.1 3.1 14.8 2 12 2 8 2 4.5 4.3 2.8 7.6l3.5 2.7C7.1 7.9 9.4 6.1 12 6.1z"/>
+                </svg>
+                <span>Continue with Google</span>
+              </button>
+              <button id="cloud-apple-btn" class="btn btn-glass btn-full" onclick="cloudSignInOAuth('apple')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M16.37 12.63c-.02-2.16 1.77-3.2 1.85-3.25-1.01-1.48-2.58-1.68-3.13-1.7-1.32-.14-2.6.79-3.27.79-.68 0-1.72-.77-2.83-.75-1.45.02-2.79.85-3.54 2.15-1.52 2.63-.39 6.51 1.08 8.64.72 1.04 1.58 2.21 2.71 2.17 1.09-.04 1.51-.7 2.83-.7 1.31 0 1.69.7 2.84.68 1.18-.02 1.92-1.06 2.63-2.11.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.35-.9-2.37-3.46zM14.23 6.26c.6-.73 1-1.74.89-2.76-.86.04-1.92.58-2.53 1.3-.55.64-1.04 1.68-.91 2.67.97.07 1.95-.49 2.55-1.21z"/>
+                </svg>
+                <span>Continue with Apple</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="cloud-offline-note">Works fully offline without an account — your workouts, macros, and biometrics stay saved on this device.</p>
+        </div>
+
+        <!-- Signed-in View -->
+        <div id="cloud-signed-in-view" class="hidden">
+          <div class="cloud-account-box">
+            <div class="micro-label" style="margin-bottom:4px;">Signed In As</div>
+            <div id="cloud-user-email" class="cloud-account-email">—</div>
+            <div class="cloud-meta-row">
+              <span id="cloud-sync-state-text">Synced</span>
+              <span id="cloud-last-synced" class="mono">Last synced: Not synced yet</span>
+            </div>
+          </div>
+
+          <div id="cloud-signed-in-message" class="cloud-banner hidden"></div>
+
+          <div class="grid-2">
+            <button id="cloud-sync-now-btn" class="btn btn-strain" onclick="cloudSyncNow()">Sync now</button>
+            <button id="cloud-sign-out-btn" class="btn btn-glass" onclick="cloudSignOut()">Sign out</button>
+          </div>
+          <p class="cloud-offline-note">Signing out keeps all data on this device.</p>
+        </div>
+      </div>
+
       <div class="glass-card">
         <div class="card-header">
           <div>
@@ -1880,11 +2182,11 @@
       <div class="grid-2" style="margin-bottom:14px;">
         <div>
           <label class="field-label">Target Load (<span class="unit-label">kg</span>)</label>
-          <input type="number" step="0.5" id="plate-target-input" class="text-input" value="80" oninput="calculatePlates()" />
+          <input type="number" min="0" step="0.5" id="plate-target-input" class="text-input" value="80" oninput="calculatePlates()" />
         </div>
         <div>
           <label class="field-label">Barbell Weight (<span class="unit-label">kg</span>)</label>
-          <input type="number" step="0.5" id="plate-bar-input" class="text-input" value="20" oninput="calculatePlates()" />
+          <input type="number" min="0" step="0.5" id="plate-bar-input" class="text-input" value="20" oninput="calculatePlates()" />
         </div>
       </div>
 
@@ -2061,6 +2363,16 @@
   </div>
 
   <script>
+    // ==================== OPTIONAL CLOUD SYNC CONFIG ====================
+    // Leave both values empty for 100% offline local-only mode.
+    // To enable optional Supabase cloud login & sync, paste your Supabase
+    // Project URL and public anon key below (see docs/SUPABASE_SETUP.md).
+    // Never paste your service_role key here — only the public anon key.
+    window.APEX_CLOUD_CONFIG = {
+      supabaseUrl: '',
+      supabaseAnonKey: ''
+    };
+
     // ==================== PWA ICON & MANIFEST GENERATOR ====================
     (function setupPWAHeaders() {
       try {
@@ -2209,19 +2521,32 @@
         kcalTarget: 2750,
         proteinTarget: 150,
         carbsTarget: 340,
-        fatsTarget: 85
+        fatsTarget: 85,
+        updatedAt: 0
       },
       activeTab: 'workout',
       activeDayIndex: 0,
       builderDayIndex: 0,
       autoTimer: false, // Manual rest timer by default
+      settingsUpdatedAt: 0,
       days: [],
       history: [],
       bodyweightLogs: [],
       nutritionLogs: {},
-      mealPresets: [...DEFAULT_MEAL_PRESETS],
-      prs: {}
+      mealPresets: DEFAULT_MEAL_PRESETS.map(p => ({ ...p, updatedAt: 0 })),
+      prs: {},
+      prsUpdatedAt: {},
+      tombstones: []
     };
+
+    function pushTombstone(collection, id, deletedAt = Date.now()) {
+      if (!Array.isArray(state.tombstones)) state.tombstones = [];
+      state.tombstones.push({
+        collection: String(collection),
+        id: String(id),
+        deletedAt
+      });
+    }
 
     let obState = {
       unit: 'kg',
@@ -2252,25 +2577,35 @@
         const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('apex_athletic_gym_macro_os_v4');
         if (saved) {
           const parsed = JSON.parse(saved);
-          state = {
-            ...state,
-            ...parsed,
-            profile: { ...state.profile, ...(parsed.profile || {}) },
-            nutritionLogs: parsed.nutritionLogs || {},
-            mealPresets: parsed.mealPresets || [...DEFAULT_MEAL_PRESETS],
-            autoTimer: typeof parsed.autoTimer === 'boolean' ? parsed.autoTimer : false
-          };
+          if (parsed && Array.isArray(parsed.days) && parsed.days.length > 0 && parsed.profile) {
+            state = sanitizeImportedState(parsed);
+            state.onboarded = Boolean(parsed.onboarded);
+            state.autoTimer = typeof parsed.autoTimer === 'boolean' ? parsed.autoTimer : false;
+          }
         }
       } catch (e) {
         console.error('Error loading state:', e);
       }
     }
 
-    function saveAppState() {
+    const localChangeListeners = [];
+
+    function saveLocal() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
         showToast('Local storage full — export JSON backup');
+      }
+    }
+
+    function saveAppState() {
+      saveLocal();
+      for (let i = 0; i < localChangeListeners.length; i++) {
+        try {
+          localChangeListeners[i]();
+        } catch (err) {
+          console.error('onLocalChange listener error:', err);
+        }
       }
     }
 
@@ -2305,21 +2640,27 @@
       }
     }
 
+    let sharedAudioCtx = null;
     function playRestChime() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const now = ctx.currentTime;
+        if (!sharedAudioCtx || sharedAudioCtx.state === 'closed') {
+          sharedAudioCtx = new AudioCtx();
+        }
+        if (sharedAudioCtx.state === 'suspended') {
+          sharedAudioCtx.resume();
+        }
+        const now = sharedAudioCtx.currentTime;
         [880, 1174.66, 1396.91].forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
+          const osc = sharedAudioCtx.createOscillator();
+          const gain = sharedAudioCtx.createGain();
           osc.type = 'triangle';
           osc.frequency.setValueAtTime(freq, now + i * 0.14);
           gain.gain.setValueAtTime(0.18, now + i * 0.14);
           gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.24);
           osc.connect(gain);
-          gain.connect(ctx.destination);
+          gain.connect(sharedAudioCtx.destination);
           osc.start(now + i * 0.14);
           osc.stop(now + i * 0.14 + 0.25);
         });
@@ -2361,13 +2702,13 @@
         obState.goal = state.profile.goal;
         obState.equip = state.profile.equipment;
         obState.dayNames = state.days.length ? state.days.map(d => d.name) : ['Full Body A', 'Full Body B'];
-        selectOnboardingUnit(obState.unit);
         document.getElementById('ob-sex').value = state.profile.sex;
         document.getElementById('ob-weight').value = state.profile.weight;
         document.getElementById('ob-height').value = state.profile.height;
         document.getElementById('ob-age').value = state.profile.age;
         document.getElementById('ob-activity').value = String(state.profile.activity);
         document.getElementById('ob-experience').value = state.profile.experience;
+        selectOnboardingUnit(obState.unit);
       }
       renderOnboardingCustomDays();
       goToOnboardingStep(1);
@@ -2375,6 +2716,15 @@
     }
 
     function goToOnboardingStep(step) {
+      if (step > 2) {
+        const emptyIdx = obState.dayNames.findIndex(n => !String(n || '').trim());
+        if (emptyIdx !== -1) {
+          showToast('Enter a name for every workout day');
+          const inputs = document.querySelectorAll('#ob-custom-days-list input');
+          if (inputs[emptyIdx]) inputs[emptyIdx].focus();
+          return;
+        }
+      }
       for (let i = 1; i <= 4; i++) {
         document.getElementById(`ob-step-${i}`).classList.toggle('hidden', i !== step);
         document.getElementById(`ob-dot-${i}`).classList.toggle('active', i <= step);
@@ -2382,15 +2732,20 @@
     }
 
     function selectOnboardingUnit(unit) {
+      const prevUnit = obState.unit;
       obState.unit = unit;
       document.getElementById('ob-unit-kg').classList.toggle('selected', unit === 'kg');
       document.getElementById('ob-unit-lbs').classList.toggle('selected', unit === 'lbs');
       document.getElementById('ob-weight-unit').textContent = unit;
 
-      const wInput = document.getElementById('ob-weight');
-      const val = parseFloat(wInput.value) || 72;
-      if (unit === 'lbs' && val < 120) wInput.value = Math.round(val * 2.20462);
-      else if (unit === 'kg' && val > 120) wInput.value = Math.round(val / 2.20462);
+      if (prevUnit !== unit) {
+        const wInput = document.getElementById('ob-weight');
+        const val = parseFloat(wInput.value);
+        if (!isNaN(val) && val > 0) {
+          const converted = unit === 'lbs' ? val * 2.20462 : val / 2.20462;
+          wInput.value = +(Math.round(converted * 2) / 2).toFixed(1);
+        }
+      }
     }
 
     function selectOnboardingGoal(goal, el) {
@@ -2476,9 +2831,9 @@
         proteinPerKg = 1.9;
       }
 
-      const kcalRounded = Math.round(kcal / 10) * 10;
-      const protein = Math.round(weightKg * proteinPerKg);
-      const fats = Math.round((kcalRounded * 0.27) / 9);
+      const kcalRounded = Math.max(1000, Math.round(kcal / 10) * 10);
+      const protein = Math.max(40, Math.round(weightKg * proteinPerKg));
+      const fats = Math.max(25, Math.round((kcalRounded * 0.27) / 9));
       const carbs = Math.max(50, Math.round((kcalRounded - (protein * 4) - (fats * 9)) / 4));
 
       return { kcalTarget: kcalRounded, proteinTarget: protein, carbsTarget: carbs, fatsTarget: fats };
@@ -2486,12 +2841,12 @@
 
     function createExerciseObj(name, muscle, targetReps, rest, setsCount, defaultWeight, cue = '') {
       const sets = [];
-      const baseReps = parseInt(targetReps, 10) || 8;
+      const baseReps = Math.max(1, parseInt(targetReps, 10) || 8);
       for (let i = 0; i < setsCount; i++) {
         sets.push({ weight: defaultWeight, reps: baseReps, done: false });
       }
       return {
-        id: 'ex_' + Math.random().toString(36).slice(2, 9),
+        id: uid('ex'),
         name,
         muscle,
         targetReps,
@@ -2711,17 +3066,39 @@
     }
 
     function completeOnboarding() {
-      const cleanNames = obState.dayNames.map((n, i) => n.trim() || `Day ${i + 1}`);
+      if (obState.dayNames.some(n => !String(n || '').trim())) {
+        goToOnboardingStep(2);
+        showToast('Enter a name for every workout day');
+        return;
+      }
+      const cleanNames = obState.dayNames.map(n => n.trim());
       const sex = document.getElementById('ob-sex').value;
-      const weight = parseFloat(document.getElementById('ob-weight').value) || (obState.unit === 'kg' ? 72 : 160);
-      const height = parseFloat(document.getElementById('ob-height').value) || 178;
-      const age = parseInt(document.getElementById('ob-age').value, 10) || 25;
+      const minW = obState.unit === 'lbs' ? 44 : 20;
+      const maxW = obState.unit === 'lbs' ? 770 : 350;
+      const weight = parseFloat(document.getElementById('ob-weight').value);
+      if (isNaN(weight) || weight < minW || weight > maxW) {
+        showToast(`Enter a realistic weight (${minW}–${maxW} ${obState.unit})`);
+        document.getElementById('ob-weight').focus();
+        return;
+      }
+      const height = parseFloat(document.getElementById('ob-height').value);
+      if (isNaN(height) || height < 80 || height > 260) {
+        showToast('Enter a realistic height (80–260 cm)');
+        document.getElementById('ob-height').focus();
+        return;
+      }
+      const age = parseInt(document.getElementById('ob-age').value, 10);
+      if (isNaN(age) || age < 10 || age > 110) {
+        showToast('Enter a valid age (10–110)');
+        document.getElementById('ob-age').focus();
+        return;
+      }
       const activity = parseFloat(document.getElementById('ob-activity').value) || 1.55;
       const experience = document.getElementById('ob-experience').value;
 
       const profile = {
         goal: obState.goal,
-        daysPerWeek: Math.max(2, cleanNames.length),
+        daysPerWeek: Math.max(1, Math.min(7, cleanNames.length)),
         experience,
         equipment: obState.equip,
         unit: obState.unit,
@@ -2732,26 +3109,38 @@
         activity
       };
 
+      const now = Date.now();
       const macros = calculateMacros(profile);
-      state.profile = { ...profile, ...macros };
+      state.profile = { ...profile, ...macros, updatedAt: now };
+
+      if (Array.isArray(state.days) && state.days.length > 0) {
+        state.days.forEach(d => {
+          if (d && d.id) pushTombstone('days', d.id, now);
+        });
+      }
 
       state.days = cleanNames.map((name, idx) => ({
-        id: 'day_' + (idx + 1) + '_' + Date.now(),
+        id: uid('day'),
         name,
-        exercises: obState.fillMode === 'auto' ? buildExercisesForCustomDay(name, idx, state.profile) : []
+        exercises: obState.fillMode === 'auto' ? buildExercisesForCustomDay(name, idx, state.profile) : [],
+        updatedAt: now
       }));
 
       state.activeDayIndex = 0;
       state.builderDayIndex = 0;
+      state.settingsUpdatedAt = now;
       state.onboarded = true;
 
-      if (state.bodyweightLogs.length === 0) {
-        state.bodyweightLogs.push({
-          dateISO: getLocalDateISO(new Date()),
-          weight
-        });
+      const todayISO = getLocalDateISO(new Date());
+      const existingBwIdx = state.bodyweightLogs.findIndex(l => l.dateISO === todayISO);
+      if (existingBwIdx >= 0) {
+        state.bodyweightLogs[existingBwIdx].weight = weight;
+        state.bodyweightLogs[existingBwIdx].updatedAt = now;
+      } else {
+        state.bodyweightLogs.push({ dateISO: todayISO, weight, updatedAt: now });
       }
 
+      stopSessionStopwatch(true);
       saveAppState();
       document.getElementById('onboarding-screen').classList.remove('open');
       renderAll();
@@ -2759,6 +3148,7 @@
     }
 
     function loadDemoProfile() {
+      const now = Date.now();
       const today = new Date();
       const dStr = (offsetDays) => {
         const d = new Date(today);
@@ -2781,21 +3171,23 @@
         kcalTarget: 2800,
         proteinTarget: 145,
         carbsTarget: 365,
-        fatsTarget: 84
+        fatsTarget: 84,
+        updatedAt: now
       };
+      state.settingsUpdatedAt = now;
 
       state.days = [
-        { id: 'day_1', name: 'Full Body A', exercises: buildExercisesForCustomDay('Full Body A', 0, state.profile) },
-        { id: 'day_2', name: 'Full Body B', exercises: buildExercisesForCustomDay('Full Body B', 1, state.profile) }
+        { id: 'day_1', name: 'Full Body A', exercises: buildExercisesForCustomDay('Full Body A', 0, state.profile), updatedAt: now },
+        { id: 'day_2', name: 'Full Body B', exercises: buildExercisesForCustomDay('Full Body B', 1, state.profile), updatedAt: now }
       ];
 
       state.bodyweightLogs = [
-        { dateISO: dStr(35), weight: 67.8 },
-        { dateISO: dStr(28), weight: 68.1 },
-        { dateISO: dStr(21), weight: 68.4 },
-        { dateISO: dStr(14), weight: 68.8 },
-        { dateISO: dStr(7), weight: 69.1 },
-        { dateISO: dStr(0), weight: 69.4 }
+        { dateISO: dStr(35), weight: 67.8, updatedAt: now },
+        { dateISO: dStr(28), weight: 68.1, updatedAt: now },
+        { dateISO: dStr(21), weight: 68.4, updatedAt: now },
+        { dateISO: dStr(14), weight: 68.8, updatedAt: now },
+        { dateISO: dStr(7), weight: 69.1, updatedAt: now },
+        { dateISO: dStr(0), weight: 69.4, updatedAt: now }
       ];
 
       state.history = [
@@ -2806,6 +3198,7 @@
           totalSets: 14,
           totalVolume: 4120,
           prsHit: 1,
+          updatedAt: now,
           exercises: [
             { name: 'Barbell Back Squat', sets: [{ weight: 62.5, reps: 8 }, { weight: 62.5, reps: 8 }, { weight: 62.5, reps: 7 }] },
             { name: 'Incline Dumbbell Press', sets: [{ weight: 22.5, reps: 10 }, { weight: 22.5, reps: 9 }, { weight: 22.5, reps: 8 }] },
@@ -2819,6 +3212,7 @@
           totalSets: 14,
           totalVolume: 4480,
           prsHit: 2,
+          updatedAt: now,
           exercises: [
             { name: 'Conventional / Trap Bar Deadlift', sets: [{ weight: 82.5, reps: 6 }, { weight: 82.5, reps: 6 }, { weight: 82.5, reps: 6 }] },
             { name: 'Overhead Barbell Press', sets: [{ weight: 35, reps: 8 }, { weight: 35, reps: 7 }] },
@@ -2832,6 +3226,7 @@
           totalSets: 16,
           totalVolume: 4690,
           prsHit: 2,
+          updatedAt: now,
           exercises: [
             { name: 'Barbell Back Squat', sets: [{ weight: 65, reps: 8 }, { weight: 65, reps: 8 }, { weight: 65, reps: 8 }, { weight: 65, reps: 8 }] },
             { name: 'Incline Dumbbell Press', sets: [{ weight: 25, reps: 9 }, { weight: 25, reps: 9 }, { weight: 25, reps: 8 }] },
@@ -2847,6 +3242,7 @@
           totalSets: 15,
           totalVolume: 4820,
           prsHit: 1,
+          updatedAt: now,
           exercises: [
             { name: 'Conventional / Trap Bar Deadlift', sets: [{ weight: 85, reps: 6 }, { weight: 85, reps: 6 }, { weight: 85, reps: 6 }] },
             { name: 'Overhead Barbell Press', sets: [{ weight: 37.5, reps: 7 }, { weight: 37.5, reps: 7 }, { weight: 37.5, reps: 6 }] },
@@ -2858,19 +3254,27 @@
       state.nutritionLogs = {};
       for (let i = 6; i >= 1; i--) {
         state.nutritionLogs[dStr(i)] = [
-          { id: 'n_demo_a_' + i, label: 'Meals + Post-Workout Fuel', kcal: 2780 + (i % 3) * 35, protein: 148 + (i % 2) * 6, carbs: 360, fats: 82 }
+          { id: 'n_demo_a_' + i, label: 'Meals + Post-Workout Fuel', kcal: 2780 + (i % 3) * 35, protein: 148 + (i % 2) * 6, carbs: 360, fats: 82, updatedAt: now }
         ];
       }
       state.nutritionLogs[dStr(0)] = [
-        { id: 'n_today_1', label: '4 Pasture Eggs & Sourdough', kcal: 420, protein: 28, carbs: 32, fats: 20 },
-        { id: 'n_today_2', label: 'Chicken & Jasmine Rice Bowl', kcal: 650, protein: 50, carbs: 78, fats: 12 }
+        { id: 'n_today_1', label: '4 Pasture Eggs & Sourdough', kcal: 420, protein: 28, carbs: 32, fats: 20, updatedAt: now },
+        { id: 'n_today_2', label: 'Chicken & Jasmine Rice Bowl', kcal: 650, protein: 50, carbs: 78, fats: 12, updatedAt: now }
       ];
+
+      state.mealPresets = DEFAULT_MEAL_PRESETS.map(p => ({ ...p, updatedAt: now }));
 
       state.prs = {
         'Barbell Back Squat': 82.3,
         'Conventional / Trap Bar Deadlift': 102.0,
         'Incline Dumbbell Press': 32.5,
         'Overhead Barbell Press': 46.2
+      };
+      state.prsUpdatedAt = {
+        'Barbell Back Squat': now,
+        'Conventional / Trap Bar Deadlift': now,
+        'Incline Dumbbell Press': now,
+        'Overhead Barbell Press': now
       };
 
       saveAppState();
@@ -2882,7 +3286,7 @@
     // ==================== NAVIGATION ====================
     function switchTab(tab) {
       state.activeTab = tab;
-      saveAppState();
+      saveLocal();
 
       ['workout', 'nutrition', 'builder', 'progress', 'settings'].forEach(t => {
         document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
@@ -2903,22 +3307,35 @@
       if (sessionStopwatchInterval) return;
       sessionStopwatchInterval = setInterval(() => {
         sessionSeconds++;
-        const mins = Math.floor(sessionSeconds / 60);
-        const secs = sessionSeconds % 60;
         const el = document.getElementById('session-duration-pill');
-        if (el) el.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        if (el) el.textContent = formatTime(sessionSeconds);
       }, 1000);
     }
 
+    function stopSessionStopwatch(resetToZero = false) {
+      if (sessionStopwatchInterval) {
+        clearInterval(sessionStopwatchInterval);
+        sessionStopwatchInterval = null;
+      }
+      if (resetToZero) {
+        sessionSeconds = 0;
+        const el = document.getElementById('session-duration-pill');
+        if (el) el.textContent = '00:00';
+      }
+    }
+
     function resetSessionStopwatch() {
-      sessionSeconds = 0;
-      document.getElementById('session-duration-pill').textContent = '00:00';
+      const activeDay = state.days[state.activeDayIndex];
+      const hasCheckedSets = activeDay && activeDay.exercises.some(ex => ex.sets.some(s => s.done));
+      stopSessionStopwatch(true);
+      if (hasCheckedSets) startSessionStopwatch();
       showToast('Session timer reset');
     }
 
     function formatTime(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
+      const safe = Math.max(0, Math.floor(Number(sec) || 0));
+      const m = Math.floor(safe / 60);
+      const s = safe % 60;
       return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
@@ -2999,7 +3416,6 @@
 
     function adjustRestTimer(delta) {
       restSecondsLeft = Math.max(5, restSecondsLeft + delta);
-      if (!restRunning) restDefaultSeconds = restSecondsLeft;
       updateRestTimerUI();
     }
 
@@ -3012,6 +3428,7 @@
 
     function toggleAutoTimer(checked) {
       state.autoTimer = checked;
+      state.settingsUpdatedAt = Date.now();
       saveAppState();
       showToast(checked ? 'Auto-start rest timer ON' : 'Manual rest timer ON');
     }
@@ -3036,8 +3453,13 @@
 
     function quickRenameDay(idx, newName) {
       const trimmed = newName.trim();
-      if (!trimmed) return;
+      if (!trimmed) {
+        showToast('Workout day name cannot be empty');
+        renderQuickDaysEditorList();
+        return;
+      }
       state.days[idx].name = trimmed;
+      state.days[idx].updatedAt = Date.now();
       saveAppState();
       renderWorkoutTab();
       renderBuilderTab();
@@ -3050,12 +3472,15 @@
         showToast('Enter a day name (e.g. Arms)');
         return;
       }
+      const now = Date.now();
       state.days.push({
-        id: 'day_' + Date.now(),
+        id: uid('day'),
         name,
-        exercises: buildExercisesForCustomDay(name, state.days.length, state.profile)
+        exercises: buildExercisesForCustomDay(name, state.days.length, state.profile),
+        updatedAt: now
       });
       state.activeDayIndex = state.days.length - 1;
+      state.settingsUpdatedAt = now;
       input.value = '';
       saveAppState();
       renderQuickDaysEditorList();
@@ -3066,9 +3491,13 @@
 
     function quickDeleteDay(idx) {
       if (state.days.length <= 1) return;
-      state.days.splice(idx, 1);
+      const now = Date.now();
+      const prevActive = state.activeDayIndex;
+      const removed = state.days.splice(idx, 1)[0];
+      if (removed && removed.id) pushTombstone('days', removed.id, now);
       if (state.activeDayIndex >= state.days.length) state.activeDayIndex = 0;
       if (state.builderDayIndex >= state.days.length) state.builderDayIndex = 0;
+      if (state.activeDayIndex !== prevActive) state.settingsUpdatedAt = now;
       saveAppState();
       renderQuickDaysEditorList();
       renderWorkoutTab();
@@ -3086,9 +3515,17 @@
 
     function calculatePlates() {
       const unit = state.profile.unit;
-      const target = parseFloat(document.getElementById('plate-target-input').value) || 0;
-      const bar = parseFloat(document.getElementById('plate-bar-input').value) || 0;
+      const rawTarget = parseFloat(document.getElementById('plate-target-input').value);
+      const rawBar = parseFloat(document.getElementById('plate-bar-input').value);
       const box = document.getElementById('plate-result-box');
+
+      if (!isNaN(rawTarget) && rawTarget < 0 || !isNaN(rawBar) && rawBar < 0) {
+        box.innerHTML = `<div style="font-weight:700;font-size:14px;color:#FDA4AF;">Weights cannot be negative</div>`;
+        return;
+      }
+
+      const target = isNaN(rawTarget) ? 0 : rawTarget;
+      const bar = isNaN(rawBar) ? 0 : rawBar;
 
       if (target <= bar) {
         box.innerHTML = `<div style="font-weight:700;font-size:15px;">Empty Barbell Only (${bar} ${unit})</div>`;
@@ -3202,12 +3639,12 @@
               <td><span class="set-num mono">${sIdx + 1}</span></td>
               <td>${ghostHTML}</td>
               <td>
-                <input type="number" step="0.5" class="set-input mono" value="${s.weight}"
-                  onchange="updateSetField(${exIdx}, ${sIdx}, 'weight', this.value)" />
+                <input type="number" min="0" step="0.5" class="set-input mono" value="${s.weight}"
+                  onchange="updateSetField(${exIdx}, ${sIdx}, 'weight', this.value, this)" />
               </td>
               <td>
-                <input type="number" step="1" class="set-input mono" value="${s.reps}"
-                  onchange="updateSetField(${exIdx}, ${sIdx}, 'reps', this.value)" />
+                <input type="number" min="1" step="1" class="set-input mono" value="${s.reps}"
+                  onchange="updateSetField(${exIdx}, ${sIdx}, 'reps', this.value, this)" />
               </td>
               <td>
                 <button class="set-check-btn ${s.done ? 'checked' : ''}" onclick="toggleSetDone(${exIdx}, ${sIdx})" aria-label="Complete set">
@@ -3229,7 +3666,7 @@
                   ${readyToProgress ? `<span class="bio-badge badge-recovery">↑ +${stepInc}</span>` : ''}
                 </div>
                 <div class="section-title">${escapeHTML(ex.name)}</div>
-                <div class="section-sub">Target Range: <strong style="color:var(--text-primary);">${escapeHTML(ex.targetReps)} reps</strong></div>
+                <div class="section-sub">Target Range: <strong style="color:var(--text-primary);">${escapeHTML(formatTargetReps(ex.targetReps))}</strong></div>
               </div>
               <div style="display:flex;gap:5px;flex-shrink:0;">
                 ${lastExData ? `<button class="btn btn-ghost btn-sm" onclick="fillAllGhostSets(${exIdx})" title="Fill all sets from last session">↺ Fill</button>` : ''}
@@ -3265,7 +3702,7 @@
                 ${ex.sets.length > 1 ? `<button class="btn btn-ghost btn-sm" onclick="removeSetFromExercise(${exIdx})">- Set</button>` : ''}
                 ${ex.sets.length > 1 ? `<button class="btn btn-ghost btn-sm" onclick="copySetOneToAll(${exIdx})">↓ Copy Set 1</button>` : ''}
               </div>
-              <button class="glass-pill-btn" style="min-height:34px;" onclick="setRestPreset(${ex.rest || 90})" title="Load ${ex.rest || 90}s into Rest Bar">⏱ ${ex.rest || 90}s</button>
+              <button class="glass-pill-btn" style="min-height:34px;" onclick="setRestPreset(${Math.max(10, ex.rest || 90)})" title="Load ${Math.max(10, ex.rest || 90)}s into Rest Bar">⏱ ${Math.max(10, ex.rest || 90)}s</button>
             </div>
           </div>
         `;
@@ -3273,22 +3710,28 @@
     }
 
     function selectWorkoutDay(idx) {
-      state.activeDayIndex = idx;
+      if (state.activeDayIndex !== idx) {
+        state.activeDayIndex = idx;
+        state.settingsUpdatedAt = Date.now();
+      }
       saveAppState();
       renderWorkoutTab();
     }
 
     function copyGhostSet(exIdx, setIdx, weight, reps) {
-      const setObj = state.days[state.activeDayIndex].exercises[exIdx].sets[setIdx];
+      const activeDay = state.days[state.activeDayIndex];
+      const setObj = activeDay.exercises[exIdx].sets[setIdx];
       setObj.weight = weight;
       setObj.reps = reps;
+      activeDay.updatedAt = Date.now();
       saveAppState();
       renderWorkoutTab();
       showToast(`Filled ${weight}${state.profile.unit} × ${reps}`);
     }
 
     function fillAllGhostSets(exIdx) {
-      const ex = state.days[state.activeDayIndex].exercises[exIdx];
+      const activeDay = state.days[state.activeDayIndex];
+      const ex = activeDay.exercises[exIdx];
       const lastExData = getLastSessionExerciseData(ex.name);
       if (!lastExData || !lastExData.sets.length) return;
       ex.sets.forEach((s, i) => {
@@ -3296,45 +3739,77 @@
         s.weight = ref.weight;
         s.reps = ref.reps;
       });
+      activeDay.updatedAt = Date.now();
       saveAppState();
       renderWorkoutTab();
       showToast('Filled from previous session');
     }
 
     function copySetOneToAll(exIdx) {
-      const ex = state.days[state.activeDayIndex].exercises[exIdx];
+      const activeDay = state.days[state.activeDayIndex];
+      const ex = activeDay.exercises[exIdx];
       if (ex.sets.length < 2) return;
       const first = ex.sets[0];
       for (let i = 1; i < ex.sets.length; i++) {
         ex.sets[i].weight = first.weight;
         ex.sets[i].reps = first.reps;
       }
+      activeDay.updatedAt = Date.now();
       saveAppState();
       renderWorkoutTab();
       showToast(`Copied Set 1 (${first.weight}${state.profile.unit} × ${first.reps})`);
     }
 
-    function updateSetField(exIdx, setIdx, field, rawVal) {
+    function updateSetField(exIdx, setIdx, field, rawVal, inputEl) {
+      const activeDay = state.days[state.activeDayIndex];
+      const setObj = activeDay.exercises[exIdx].sets[setIdx];
       const val = parseFloat(rawVal);
-      if (isNaN(val) || val < 0) return;
-      state.days[state.activeDayIndex].exercises[exIdx].sets[setIdx][field] = val;
+      if (field === 'weight') {
+        if (isNaN(val) || val < 0 || val > 2000) {
+          showToast('Enter a valid load (0–2000)');
+          if (inputEl) inputEl.value = setObj.weight;
+          return;
+        }
+        setObj.weight = val;
+      } else if (field === 'reps') {
+        const intReps = Math.round(val);
+        if (isNaN(val) || intReps < 1 || intReps > 500) {
+          showToast('Reps must be between 1 and 500');
+          if (inputEl) inputEl.value = setObj.reps;
+          return;
+        }
+        setObj.reps = intReps;
+        if (inputEl) inputEl.value = intReps;
+      }
+      activeDay.updatedAt = Date.now();
       saveAppState();
     }
 
     function updateExerciseCue(exIdx, val) {
-      state.days[state.activeDayIndex].exercises[exIdx].cue = val.trim();
+      const activeDay = state.days[state.activeDayIndex];
+      activeDay.exercises[exIdx].cue = val.trim();
+      activeDay.updatedAt = Date.now();
       saveAppState();
     }
 
     function toggleSetDone(exIdx, setIdx) {
-      const ex = state.days[state.activeDayIndex].exercises[exIdx];
+      const activeDay = state.days[state.activeDayIndex];
+      const ex = activeDay.exercises[exIdx];
       const setObj = ex.sets[setIdx];
+      if (!setObj.done && (!setObj.reps || setObj.reps < 1 || setObj.weight < 0)) {
+        showToast('Enter at least 1 rep before completing set');
+        return;
+      }
       setObj.done = !setObj.done;
+      activeDay.updatedAt = Date.now();
+      if (setObj.done) {
+        startSessionStopwatch();
+      }
       saveAppState();
       renderWorkoutTab();
 
       if (setObj.done) {
-        const targetRest = ex.rest || 90;
+        const targetRest = Math.max(10, ex.rest || 90);
         if (state.autoTimer) {
           startRestTimer(targetRest);
         } else if (!restRunning) {
@@ -3344,43 +3819,50 @@
     }
 
     function addSetToExercise(exIdx) {
-      const ex = state.days[state.activeDayIndex].exercises[exIdx];
+      const activeDay = state.days[state.activeDayIndex];
+      const ex = activeDay.exercises[exIdx];
       const last = ex.sets[ex.sets.length - 1] || { weight: 20, reps: 8 };
       ex.sets.push({ weight: last.weight, reps: last.reps, done: false });
+      activeDay.updatedAt = Date.now();
       saveAppState();
       renderWorkoutTab();
     }
 
     function removeSetFromExercise(exIdx) {
-      const ex = state.days[state.activeDayIndex].exercises[exIdx];
+      const activeDay = state.days[state.activeDayIndex];
+      const ex = activeDay.exercises[exIdx];
       if (ex.sets.length > 1) {
         ex.sets.pop();
+        activeDay.updatedAt = Date.now();
         saveAppState();
         renderWorkoutTab();
       }
     }
 
     function finishAndSaveWorkout() {
+      const now = Date.now();
       const activeDay = state.days[state.activeDayIndex];
       let completedSetsCount = 0;
       let totalVolume = 0;
       let newPRs = [];
       const loggedExercises = [];
+      if (!state.prsUpdatedAt || typeof state.prsUpdatedAt !== 'object') state.prsUpdatedAt = {};
 
       activeDay.exercises.forEach(ex => {
-        const doneSets = ex.sets.filter(s => s.done);
+        const doneSets = ex.sets.filter(s => s.done && s.reps >= 1 && s.weight >= 0);
         if (doneSets.length > 0) {
           let best1RM = 0;
           doneSets.forEach(s => {
             completedSetsCount++;
             totalVolume += (s.weight * s.reps);
-            const est1RM = s.weight * (1 + s.reps / 30);
+            const est1RM = estimate1RM(s.weight, s.reps);
             if (est1RM > best1RM) best1RM = est1RM;
           });
 
           const prevPR = state.prs[ex.name] || 0;
           if (best1RM > prevPR && best1RM > 0) {
             state.prs[ex.name] = +best1RM.toFixed(1);
+            state.prsUpdatedAt[ex.name] = now;
             if (prevPR > 0) {
               newPRs.push({ name: ex.name, est1RM: state.prs[ex.name] });
             }
@@ -3394,25 +3876,29 @@
       });
 
       if (completedSetsCount === 0) {
-        showToast('Complete at least 1 set before finishing');
+        showToast('Complete at least 1 valid set before finishing');
         return;
       }
 
       const todayISO = getLocalDateISO(new Date());
       state.history.push({
-        id: 'hist_' + Date.now(),
+        id: uid('hist'),
         dateISO: todayISO,
         dayName: activeDay.name,
         totalSets: completedSetsCount,
         totalVolume: Math.round(totalVolume),
+        durationSec: sessionSeconds,
         prsHit: newPRs.length,
-        exercises: loggedExercises
+        exercises: loggedExercises,
+        updatedAt: now
       });
 
       activeDay.exercises.forEach(ex => ex.sets.forEach(s => { s.done = false; }));
+      activeDay.updatedAt = now;
       state.activeDayIndex = (state.activeDayIndex + 1) % state.days.length;
+      state.settingsUpdatedAt = now;
       const nextDayName = state.days[state.activeDayIndex].name;
-      sessionSeconds = 0;
+      stopSessionStopwatch(true);
 
       resetRestTimer();
       saveAppState();
@@ -3457,9 +3943,9 @@
     }
 
     function isDayAdherent(totals) {
-      if (totals.kcal === 0 && totals.protein === 0) return false;
-      const kcalTarget = state.profile.kcalTarget || 2500;
-      const protTarget = state.profile.proteinTarget || 150;
+      if (totals.kcal <= 0 && totals.protein <= 0) return false;
+      const kcalTarget = Math.max(800, state.profile.kcalTarget || 2500);
+      const protTarget = Math.max(10, state.profile.proteinTarget || 150);
       const protHit = totals.protein >= protTarget * 0.9;
       const kcalHit = totals.kcal >= kcalTarget * 0.85 && totals.kcal <= kcalTarget * 1.15;
       return protHit && kcalHit;
@@ -3475,15 +3961,15 @@
       document.getElementById('nutrition-date-label').textContent = `Today (${todayISO}) · Tap staples below to log`;
 
       const totals = getDayTotals(todayISO);
-      const kcalTarget = state.profile.kcalTarget || 2500;
-      const protTarget = state.profile.proteinTarget || 150;
-      const carbsTarget = state.profile.carbsTarget || 300;
-      const fatsTarget = state.profile.fatsTarget || 75;
+      const kcalTarget = Math.max(800, state.profile.kcalTarget || 2500);
+      const protTarget = Math.max(10, state.profile.proteinTarget || 150);
+      const carbsTarget = Math.max(0, typeof state.profile.carbsTarget === 'number' ? state.profile.carbsTarget : 300);
+      const fatsTarget = Math.max(5, state.profile.fatsTarget || 75);
 
       // r = 52 -> circumference = 2 * PI * 52 = 326.73
       const circ = 326.73;
-      const kcalRatio = Math.min(1, totals.kcal / kcalTarget);
-      const protRatio = Math.min(1, totals.protein / protTarget);
+      const kcalRatio = Math.max(0, Math.min(1, totals.kcal / kcalTarget));
+      const protRatio = Math.max(0, Math.min(1, totals.protein / protTarget));
 
       document.getElementById('ring-kcal-circle').style.strokeDashoffset = (circ * (1 - kcalRatio)).toFixed(2);
       document.getElementById('ring-prot-circle').style.strokeDashoffset = (circ * (1 - protRatio)).toFixed(2);
@@ -3502,11 +3988,15 @@
         ? `${Math.round(protRem)}g remaining`
         : `+${Math.abs(Math.round(protRem))}g target met`;
 
+      const carbsPct = carbsTarget > 0
+        ? Math.max(0, Math.min(100, (totals.carbs / carbsTarget) * 100))
+        : (totals.carbs > 0 ? 100 : 0);
       document.getElementById('bar-carbs-text').textContent = `${Math.round(totals.carbs)} / ${carbsTarget}g`;
-      document.getElementById('bar-carbs-fill').style.width = `${Math.min(100, (totals.carbs / carbsTarget) * 100)}%`;
+      document.getElementById('bar-carbs-fill').style.width = `${carbsPct}%`;
 
+      const fatsPct = Math.max(0, Math.min(100, (totals.fats / fatsTarget) * 100));
       document.getElementById('bar-fats-text').textContent = `${Math.round(totals.fats)} / ${fatsTarget}g`;
-      document.getElementById('bar-fats-fill').style.width = `${Math.min(100, (totals.fats / fatsTarget) * 100)}%`;
+      document.getElementById('bar-fats-fill').style.width = `${fatsPct}%`;
 
       let streak = 0;
       for (let i = 0; i < 60; i++) {
@@ -3541,15 +4031,27 @@
       document.getElementById('nutrition-7day-strip').innerHTML = stripHTML;
 
       const presetsContainer = document.getElementById('meal-presets-list');
-      presetsContainer.innerHTML = state.mealPresets.map(p => `
-        <button class="quick-meal-btn" onclick="logPresetMeal('${p.id}')">
-          <div>
-            <div style="font-weight:700;font-size:14px;">${escapeHTML(p.name)}</div>
-            <div class="mono" style="font-size:11px;color:var(--text-secondary);margin-top:2px;">${p.kcal} kcal · ${p.protein}g P · ${p.carbs}g C · ${p.fats}g F</div>
+      if (state.mealPresets.length === 0) {
+        presetsContainer.innerHTML = `
+          <div style="text-align:center;padding:10px 4px;">
+            <p class="section-sub" style="margin-bottom:10px;">No meal staples saved.</p>
+            <button class="btn btn-glass btn-sm" onclick="restoreDefaultMealPresets()">↺ Restore Default Staples</button>
           </div>
-          <span class="bio-badge badge-fuel">+ Log</span>
-        </button>
-      `).join('');
+        `;
+      } else {
+        presetsContainer.innerHTML = state.mealPresets.map(p => `
+          <div class="meal-preset-row">
+            <button class="quick-meal-btn" onclick="logPresetMeal('${escapeJSAttr(p.id)}')">
+              <div style="min-width:0;">
+                <div style="font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;">${escapeHTML(p.name)}</div>
+                <div class="mono" style="font-size:11px;color:var(--text-secondary);margin-top:2px;">${p.kcal} kcal · ${p.protein}g P · ${p.carbs}g C · ${p.fats}g F</div>
+              </div>
+              <span class="bio-badge badge-fuel">+ Log</span>
+            </button>
+            <button class="meal-preset-del" onclick="deleteMealPreset('${escapeJSAttr(p.id)}')" title="Remove meal staple" aria-label="Remove meal staple">✕</button>
+          </div>
+        `).join('');
+      }
 
       const entries = getTodayNutritionEntries();
       const entriesEl = document.getElementById('today-macro-entries');
@@ -3560,9 +4062,9 @@
           <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:rgba(11,13,17,0.72);border:1px solid var(--border-specular);border-radius:14px;margin-bottom:8px;">
             <div>
               <div style="font-weight:700;font-size:13px;">${escapeHTML(item.label)}</div>
-              <div class="mono" style="font-size:11px;color:var(--text-secondary);margin-top:2px;">${item.kcal} kcal · ${item.protein}g P</div>
+              <div class="mono" style="font-size:11px;color:var(--text-secondary);margin-top:2px;">${item.kcal} kcal · ${item.protein}g P · ${item.carbs || 0}g C · ${item.fats || 0}g F</div>
             </div>
-            <button class="btn btn-danger btn-sm" style="min-height:32px;padding:0 10px;" onclick="deleteNutritionEntry('${item.id}')">✕</button>
+            <button class="btn btn-danger btn-sm" style="min-height:32px;padding:0 10px;" onclick="deleteNutritionEntry('${escapeJSAttr(item.id)}')">✕</button>
           </div>
         `).join('');
       }
@@ -3570,11 +4072,7 @@
 
     function logBodyweightFromNutrition() {
       const wVal = parseFloat(document.getElementById('nutri-bw-input').value);
-      if (isNaN(wVal) || wVal <= 0) {
-        showToast('Enter a valid bodyweight');
-        return;
-      }
-      recordBodyweightEntry(wVal);
+      if (!recordBodyweightEntry(wVal)) return;
       document.getElementById('nutri-bw-input').value = '';
       renderNutritionTab();
     }
@@ -3584,41 +4082,99 @@
       if (!preset) return;
       const entries = getTodayNutritionEntries();
       entries.push({
-        id: 'ne_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        id: uid('ne'),
         label: preset.name,
         kcal: preset.kcal,
         protein: preset.protein,
         carbs: preset.carbs,
-        fats: preset.fats
+        fats: preset.fats,
+        updatedAt: Date.now()
       });
       saveAppState();
       renderNutritionTab();
       showToast(`+${preset.kcal} kcal · +${preset.protein}g P`);
     }
 
-    function logManualMacros() {
-      const kcal = parseInt(document.getElementById('quick-kcal-input').value, 10) || 0;
-      const protein = parseInt(document.getElementById('quick-prot-input').value, 10) || 0;
-      if (kcal <= 0 && protein <= 0) {
-        showToast('Enter calories or protein');
-        return;
+    function deleteMealPreset(presetId) {
+      const exists = state.mealPresets.some(p => p.id === presetId);
+      state.mealPresets = state.mealPresets.filter(p => p.id !== presetId);
+      if (exists) pushTombstone('mealPresets', presetId);
+      saveAppState();
+      renderNutritionTab();
+      showToast('Meal staple removed');
+    }
+
+    function restoreDefaultMealPresets() {
+      const now = Date.now();
+      const restored = DEFAULT_MEAL_PRESETS.map(p => ({ ...p, updatedAt: now }));
+      const restoredIds = new Set(restored.map(p => p.id));
+      (state.mealPresets || []).forEach(p => {
+        if (p && p.id && !restoredIds.has(p.id)) {
+          pushTombstone('mealPresets', p.id, now);
+        }
+      });
+      state.mealPresets = restored;
+      if (Array.isArray(state.tombstones)) {
+        state.tombstones = state.tombstones.filter(t => !(t.collection === 'mealPresets' && restoredIds.has(t.id)));
       }
-      const rawCarbs = parseInt(document.getElementById('quick-carbs-input').value, 10);
-      const rawFats = parseInt(document.getElementById('quick-fats-input').value, 10);
+      saveAppState();
+      renderNutritionTab();
+      showToast('Default meal staples restored');
+    }
+
+    function logManualMacros() {
+      const kcalStr = document.getElementById('quick-kcal-input').value.trim();
+      const protStr = document.getElementById('quick-prot-input').value.trim();
+      const carbsStr = document.getElementById('quick-carbs-input').value.trim();
+      const fatsStr = document.getElementById('quick-fats-input').value.trim();
       const label = document.getElementById('quick-meal-label').value.trim() || 'Quick Fuel Entry';
 
-      const remKcal = Math.max(0, kcal - protein * 4);
-      const carbs = !isNaN(rawCarbs) ? rawCarbs : Math.round((remKcal * 0.6) / 4);
-      const fats = !isNaN(rawFats) ? rawFats : Math.round((remKcal * 0.4) / 9);
+      const rawKcal = kcalStr === '' ? NaN : parseFloat(kcalStr);
+      const rawProt = protStr === '' ? 0 : parseFloat(protStr);
+      const rawCarbs = carbsStr === '' ? NaN : parseFloat(carbsStr);
+      const rawFats = fatsStr === '' ? NaN : parseFloat(fatsStr);
+
+      if ((!isNaN(rawKcal) && rawKcal < 0) || rawProt < 0 || (!isNaN(rawCarbs) && rawCarbs < 0) || (!isNaN(rawFats) && rawFats < 0)) {
+        showToast('Calories and macros cannot be negative');
+        return;
+      }
+
+      const protein = Math.round(isNaN(rawProt) ? 0 : rawProt);
+      const explicitCarbs = !isNaN(rawCarbs) ? Math.round(rawCarbs) : null;
+      const explicitFats = !isNaN(rawFats) ? Math.round(rawFats) : null;
+      const knownMacroKcal = (protein * 4) + ((explicitCarbs || 0) * 4) + ((explicitFats || 0) * 9);
+
+      let kcal = !isNaN(rawKcal) ? Math.round(rawKcal) : knownMacroKcal;
+      if (kcal <= 0 && knownMacroKcal <= 0) {
+        showToast('Enter calories or macros');
+        return;
+      }
+      if (!isNaN(rawKcal) && rawKcal < knownMacroKcal - 25) {
+        showToast(`Calories too low for entered macros (min ~${knownMacroKcal} kcal)`);
+        return;
+      }
+
+      const remKcal = Math.max(0, kcal - knownMacroKcal);
+      let carbs = explicitCarbs;
+      let fats = explicitFats;
+      if (carbs === null && fats === null) {
+        carbs = Math.round((remKcal * 0.6) / 4);
+        fats = Math.round((remKcal * 0.4) / 9);
+      } else if (carbs === null) {
+        carbs = Math.round(remKcal / 4);
+      } else if (fats === null) {
+        fats = Math.round(remKcal / 9);
+      }
 
       const entries = getTodayNutritionEntries();
       entries.push({
-        id: 'ne_' + Date.now(),
+        id: uid('ne'),
         label,
         kcal,
         protein,
         carbs,
-        fats
+        fats,
+        updatedAt: Date.now()
       });
 
       document.getElementById('quick-kcal-input').value = '';
@@ -3634,7 +4190,10 @@
 
     function deleteNutritionEntry(entryId) {
       const todayISO = getLocalDateISO(new Date());
-      state.nutritionLogs[todayISO] = (state.nutritionLogs[todayISO] || []).filter(e => e.id !== entryId);
+      const list = state.nutritionLogs[todayISO] || [];
+      const exists = list.some(e => e.id === entryId);
+      state.nutritionLogs[todayISO] = list.filter(e => e.id !== entryId);
+      if (exists) pushTombstone('nutrition', entryId);
       saveAppState();
       renderNutritionTab();
       showToast('Entry removed');
@@ -3651,23 +4210,38 @@
 
     function saveNewMealPreset() {
       const name = document.getElementById('preset-name-input').value.trim();
-      const kcal = parseInt(document.getElementById('preset-kcal-input').value, 10) || 0;
-      const protein = parseInt(document.getElementById('preset-prot-input').value, 10) || 0;
-      const carbs = parseInt(document.getElementById('preset-carbs-input').value, 10) || 0;
-      const fats = parseInt(document.getElementById('preset-fats-input').value, 10) || 0;
+      const rawKcal = parseFloat(document.getElementById('preset-kcal-input').value);
+      const rawProt = document.getElementById('preset-prot-input').value.trim() === '' ? 0 : parseFloat(document.getElementById('preset-prot-input').value);
+      const rawCarbs = document.getElementById('preset-carbs-input').value.trim() === '' ? 0 : parseFloat(document.getElementById('preset-carbs-input').value);
+      const rawFats = document.getElementById('preset-fats-input').value.trim() === '' ? 0 : parseFloat(document.getElementById('preset-fats-input').value);
 
-      if (!name || kcal <= 0) {
-        showToast('Enter a meal name and calories');
+      if (!name || isNaN(rawKcal) || rawKcal <= 0) {
+        showToast('Enter a meal name and positive calories');
+        return;
+      }
+      if (isNaN(rawProt) || rawProt < 0 || isNaN(rawCarbs) || rawCarbs < 0 || isNaN(rawFats) || rawFats < 0) {
+        showToast('Meal macros cannot be negative');
+        return;
+      }
+
+      const kcal = Math.round(rawKcal);
+      const protein = Math.round(rawProt);
+      const carbs = Math.round(rawCarbs);
+      const fats = Math.round(rawFats);
+      const macroKcal = (protein * 4) + (carbs * 4) + (fats * 9);
+      if (kcal < macroKcal - 25) {
+        showToast(`Calories lower than macro total (~${macroKcal} kcal)`);
         return;
       }
 
       state.mealPresets.unshift({
-        id: 'mp_' + Date.now(),
+        id: uid('mp'),
         name,
         kcal,
         protein,
         carbs,
-        fats
+        fats,
+        updatedAt: Date.now()
       });
 
       saveAppState();
@@ -3698,7 +4272,7 @@
             <div>
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
                 <span class="bio-badge badge-muted">${escapeHTML(ex.muscle)}</span>
-                <span class="mono" style="font-size:11px;color:var(--text-secondary);">${ex.sets.length} sets × ${escapeHTML(ex.targetReps)} · ${ex.rest || 90}s</span>
+                <span class="mono" style="font-size:11px;color:var(--text-secondary);">${ex.sets.length} sets × ${escapeHTML(formatTargetReps(ex.targetReps))} · ${Math.max(10, ex.rest || 90)}s</span>
               </div>
               <div style="font-weight:700;font-size:15px;">${idx + 1}. ${escapeHTML(ex.name)}</div>
             </div>
@@ -3727,11 +4301,12 @@
       const nextNum = state.days.length + 1;
       const name = `Day ${nextNum}`;
       state.days.push({
-        id: 'day_' + Date.now(),
+        id: uid('day'),
         name,
         exercises: [
           createExerciseObj('Barbell Bench Press', 'Chest', '8-10', 90, 3, state.profile.unit === 'lbs' ? 95 : 40)
-        ]
+        ],
+        updatedAt: Date.now()
       });
       state.builderDayIndex = state.days.length - 1;
       saveAppState();
@@ -3742,10 +4317,11 @@
     function duplicateBuilderDay() {
       const source = state.days[state.builderDayIndex];
       const clone = JSON.parse(JSON.stringify(source));
-      clone.id = 'day_' + Date.now();
+      clone.id = uid('day');
       clone.name = `${source.name} (Copy)`;
+      clone.updatedAt = Date.now();
       clone.exercises.forEach(ex => {
-        ex.id = 'ex_' + Math.random().toString(36).slice(2, 9);
+        ex.id = uid('ex');
         ex.sets.forEach(s => { s.done = false; });
       });
       state.days.push(clone);
@@ -3757,8 +4333,13 @@
 
     function renameBuilderDay(newName) {
       const trimmed = newName.trim();
-      if (!trimmed) return;
+      if (!trimmed) {
+        showToast('Workout day name cannot be empty');
+        renderBuilderTab();
+        return;
+      }
       state.days[state.builderDayIndex].name = trimmed;
+      state.days[state.builderDayIndex].updatedAt = Date.now();
       saveAppState();
       renderBuilderTab();
       showToast('Day renamed');
@@ -3771,9 +4352,13 @@
       }
       const dayName = state.days[state.builderDayIndex].name;
       openConfirm('Delete Workout Day?', `Remove "${dayName}" and all its movements?`, () => {
-        state.days.splice(state.builderDayIndex, 1);
+        const now = Date.now();
+        const prevActive = state.activeDayIndex;
+        const removed = state.days.splice(state.builderDayIndex, 1)[0];
+        if (removed && removed.id) pushTombstone('days', removed.id, now);
         state.builderDayIndex = 0;
         state.activeDayIndex = 0;
+        if (state.activeDayIndex !== prevActive) state.settingsUpdatedAt = now;
         saveAppState();
         renderBuilderTab();
         showToast('Workout day deleted');
@@ -3781,20 +4366,24 @@
     }
 
     function moveBuilderExercise(idx, delta) {
-      const list = state.days[state.builderDayIndex].exercises;
+      const day = state.days[state.builderDayIndex];
+      const list = day.exercises;
       const targetIdx = idx + delta;
       if (targetIdx < 0 || targetIdx >= list.length) return;
       const temp = list[idx];
       list[idx] = list[targetIdx];
       list[targetIdx] = temp;
+      day.updatedAt = Date.now();
       saveAppState();
       renderBuilderTab();
     }
 
     function deleteBuilderExercise(idx) {
-      const ex = state.days[state.builderDayIndex].exercises[idx];
+      const day = state.days[state.builderDayIndex];
+      const ex = day.exercises[idx];
       openConfirm('Remove Movement?', `Remove "${ex.name}" from this day?`, () => {
-        state.days[state.builderDayIndex].exercises.splice(idx, 1);
+        day.exercises.splice(idx, 1);
+        day.updatedAt = Date.now();
         saveAppState();
         renderBuilderTab();
         showToast('Movement removed');
@@ -3815,12 +4404,27 @@
     function saveEditedExercise() {
       const ex = state.days[state.builderDayIndex].exercises[editingExerciseIndex];
       const newName = document.getElementById('edit-ex-name').value.trim();
-      if (newName) ex.name = newName;
+      if (!newName) {
+        showToast('Exercise name cannot be empty');
+        return;
+      }
+      const rawSets = parseInt(document.getElementById('edit-ex-sets').value, 10);
+      if (isNaN(rawSets) || rawSets < 1 || rawSets > 15) {
+        showToast('Working sets must be between 1 and 15');
+        return;
+      }
+      const rawRest = parseInt(document.getElementById('edit-ex-rest').value, 10);
+      if (isNaN(rawRest) || rawRest < 10 || rawRest > 600) {
+        showToast('Rest timer must be between 10 and 600 seconds');
+        return;
+      }
+
+      ex.name = newName;
       ex.muscle = document.getElementById('edit-ex-muscle').value;
       ex.targetReps = document.getElementById('edit-ex-reps').value.trim() || '8-12';
-      ex.rest = parseInt(document.getElementById('edit-ex-rest').value, 10) || 90;
+      ex.rest = rawRest;
 
-      const targetSetCount = Math.max(1, Math.min(10, parseInt(document.getElementById('edit-ex-sets').value, 10) || 3));
+      const targetSetCount = rawSets;
       const templateSet = ex.sets[ex.sets.length - 1] || { weight: 20, reps: 8, done: false };
       while (ex.sets.length < targetSetCount) {
         ex.sets.push({ weight: templateSet.weight, reps: templateSet.reps, done: false });
@@ -3829,6 +4433,7 @@
         ex.sets.pop();
       }
 
+      state.days[state.builderDayIndex].updatedAt = Date.now();
       saveAppState();
       closeModal('modal-edit-exercise');
       renderBuilderTab();
@@ -3876,10 +4481,10 @@
 
       const listEl = document.getElementById('picker-library-list');
       listEl.innerHTML = filtered.map(item => `
-        <button class="option-card" style="margin-bottom:0;padding:12px 14px;" onclick="selectLibraryExercise('${escapeAttr(item.name)}', '${item.muscle}', '${item.defaultReps}', ${item.rest})">
+        <button class="option-card" style="margin-bottom:0;padding:12px 14px;" onclick="selectLibraryExercise('${escapeJSAttr(item.name)}', '${escapeJSAttr(item.muscle)}', '${escapeJSAttr(item.defaultReps)}', ${item.rest})">
           <div>
             <div style="font-weight:700;font-size:14px;">${escapeHTML(item.name)}</div>
-            <div style="font-size:11px;color:var(--text-secondary);">${item.muscle} · ${item.defaultReps} reps</div>
+            <div style="font-size:11px;color:var(--text-secondary);">${escapeHTML(item.muscle)} · ${escapeHTML(formatTargetReps(item.defaultReps))}</div>
           </div>
           <span class="bio-badge badge-strain">+ Select</span>
         </button>
@@ -3888,31 +4493,40 @@
 
     function selectLibraryExercise(name, muscle, defaultReps, rest) {
       const defWeight = state.profile.unit === 'lbs' ? 45 : 20;
+      const now = Date.now();
       if (pickerContext.mode === 'workout') {
-        state.days[state.activeDayIndex].exercises.push(createExerciseObj(name, muscle, defaultReps, rest, 3, defWeight));
+        const day = state.days[state.activeDayIndex];
+        day.exercises.push(createExerciseObj(name, muscle, defaultReps, rest, 3, defWeight));
+        day.updatedAt = now;
         saveAppState();
         renderWorkoutTab();
         showToast(`Added ${name}`);
       } else if (pickerContext.mode === 'builder') {
-        state.days[state.builderDayIndex].exercises.push(createExerciseObj(name, muscle, defaultReps, rest, 3, defWeight));
+        const day = state.days[state.builderDayIndex];
+        day.exercises.push(createExerciseObj(name, muscle, defaultReps, rest, 3, defWeight));
+        day.updatedAt = now;
         saveAppState();
         renderBuilderTab();
         showToast(`Added ${name}`);
       } else if (pickerContext.mode === 'swap_workout') {
-        const target = state.days[state.activeDayIndex].exercises[pickerContext.targetExIndex];
+        const day = state.days[state.activeDayIndex];
+        const target = day.exercises[pickerContext.targetExIndex];
         target.name = name;
         target.muscle = muscle;
         target.targetReps = defaultReps;
         target.rest = rest;
+        day.updatedAt = now;
         saveAppState();
         renderWorkoutTab();
         showToast(`Swapped to ${name}`);
       } else if (pickerContext.mode === 'swap_builder') {
-        const target = state.days[state.builderDayIndex].exercises[pickerContext.targetExIndex];
+        const day = state.days[state.builderDayIndex];
+        const target = day.exercises[pickerContext.targetExIndex];
         target.name = name;
         target.muscle = muscle;
         target.targetReps = defaultReps;
         target.rest = rest;
+        day.updatedAt = now;
         saveAppState();
         renderBuilderTab();
         showToast(`Swapped to ${name}`);
@@ -3968,7 +4582,7 @@
         else if (sets > 16) lvl = 'lvl-3';
 
         const isToday = iso === todayISO ? 'today' : '';
-        cellsHTML += `<button class="heat-cell ${lvl} ${isToday}" onclick="inspectHeatmapDay('${iso}', ${sets})" aria-label="${iso}"></button>`;
+        cellsHTML += `<button class="heat-cell ${lvl} ${isToday}" onclick="inspectHeatmapDay('${escapeJSAttr(iso)}', ${sets})" aria-label="${escapeAttr(iso)}"></button>`;
         cursor.setDate(cursor.getDate() + 1);
       }
       grid.innerHTML = cellsHTML;
@@ -4009,16 +4623,28 @@
     }
 
     function recordBodyweightEntry(wVal) {
+      const unit = state.profile.unit;
+      const minW = unit === 'lbs' ? 44 : 20;
+      const maxW = unit === 'lbs' ? 770 : 350;
+      if (isNaN(wVal) || wVal < minW || wVal > maxW) {
+        showToast(`Enter a realistic bodyweight (${minW}–${maxW} ${unit})`);
+        return false;
+      }
+      const rounded = +(Math.round(wVal * 10) / 10).toFixed(1);
+      const now = Date.now();
       const todayISO = getLocalDateISO(new Date());
       const existingIdx = state.bodyweightLogs.findIndex(l => l.dateISO === todayISO);
       if (existingIdx >= 0) {
-        state.bodyweightLogs[existingIdx].weight = wVal;
+        state.bodyweightLogs[existingIdx].weight = rounded;
+        state.bodyweightLogs[existingIdx].updatedAt = now;
       } else {
-        state.bodyweightLogs.push({ dateISO: todayISO, weight: wVal });
+        state.bodyweightLogs.push({ dateISO: todayISO, weight: rounded, updatedAt: now });
       }
-      state.profile.weight = wVal;
+      state.profile.weight = rounded;
+      state.profile.updatedAt = now;
       saveAppState();
-      showToast(`Logged ${wVal} ${state.profile.unit}`);
+      showToast(`Logged ${rounded} ${unit}`);
+      return true;
     }
 
     function renderBodyweightSection() {
@@ -4056,7 +4682,7 @@
         document.getElementById('bw-weekly-rate').textContent = `--`;
       }
 
-      drawBiometricChart('bw-chart', logs.map(l => ({ label: l.dateISO.slice(5), value: l.weight })), {
+      drawBiometricChart('bw-chart', logs.map(l => ({ label: l.dateISO.slice(5), dateISO: l.dateISO, value: l.weight })), {
         lineColor: '#10B981',
         fillTop: 'rgba(16, 185, 129, 0.22)',
         fillBottom: 'rgba(16, 185, 129, 0.0)',
@@ -4067,11 +4693,7 @@
 
     function logBodyweightOnly() {
       const wVal = parseFloat(document.getElementById('log-bw-input').value);
-      if (isNaN(wVal) || wVal <= 0) {
-        showToast('Enter a valid bodyweight');
-        return;
-      }
-      recordBodyweightEntry(wVal);
+      if (!recordBodyweightEntry(wVal)) return;
       document.getElementById('log-bw-input').value = '';
       renderBodyweightSection();
     }
@@ -4097,10 +4719,12 @@
         if (match && match.sets && match.sets.length > 0) {
           let max1RM = 0;
           match.sets.forEach(s => {
-            const est = s.weight * (1 + s.reps / 30);
+            const est = estimate1RM(s.weight, s.reps);
             if (est > max1RM) max1RM = est;
           });
-          points.push({ label: session.dateISO.slice(5), value: +max1RM.toFixed(1) });
+          if (max1RM > 0) {
+            points.push({ label: session.dateISO.slice(5), dateISO: session.dateISO, value: +max1RM.toFixed(1) });
+          }
         }
       });
 
@@ -4135,13 +4759,6 @@
         return;
       }
 
-      const padLeft = 44;
-      const padRight = 16;
-      const padTop = 20;
-      const padBottom = 26;
-      const plotW = width - padLeft - padRight;
-      const plotH = height - padTop - padBottom;
-
       const vals = points.map(p => p.value);
       let minV = Math.min(...vals);
       let maxV = Math.max(...vals);
@@ -4154,20 +4771,32 @@
         maxV += margin;
       }
 
+      ctx.font = '600 10px ui-monospace, monospace';
+      const tickLabels = [];
+      for (let i = 0; i <= 3; i++) {
+        const val = maxV - ((maxV - minV) * i) / 3;
+        tickLabels.push(val.toFixed(1));
+      }
+      const maxLabelW = Math.max(...tickLabels.map(lbl => ctx.measureText(lbl).width));
+      const padLeft = Math.max(44, Math.ceil(maxLabelW) + 14);
+      const padRight = 16;
+      const padTop = 20;
+      const padBottom = 26;
+      const plotW = Math.max(40, width - padLeft - padRight);
+      const plotH = height - padTop - padBottom;
+
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
       ctx.lineWidth = 1;
       ctx.fillStyle = '#58606E';
-      ctx.font = '600 10px ui-monospace, monospace';
       ctx.textAlign = 'right';
 
       for (let i = 0; i <= 3; i++) {
         const y = padTop + (plotH * i) / 3;
-        const val = maxV - ((maxV - minV) * i) / 3;
         ctx.beginPath();
         ctx.moveTo(padLeft, y);
         ctx.lineTo(width - padRight, y);
         ctx.stroke();
-        ctx.fillText(val.toFixed(1), padLeft - 8, y + 3);
+        ctx.fillText(tickLabels[i], padLeft - 8, y + 3);
       }
 
       const coords = points.map((p, i) => {
@@ -4178,11 +4807,16 @@
         return { x, y, label: p.label, value: p.value };
       });
 
-      // Goal corridor projection line
+      // Goal corridor projection line (scaled by actual elapsed weeks)
       if (opts.goalType && coords.length >= 2) {
         const start = coords[0];
         const end = coords[coords.length - 1];
-        const weeksSpan = Math.max(1, coords.length - 1);
+        const firstISO = points[0].dateISO;
+        const lastISO = points[points.length - 1].dateISO;
+        const msSpan = (firstISO && lastISO)
+          ? Math.max(0, new Date(lastISO + 'T00:00:00') - new Date(firstISO + 'T00:00:00'))
+          : (coords.length - 1) * 7 * 86400000;
+        const weeksSpan = msSpan / (7 * 86400000);
         const weeklyDelta = opts.goalType === 'lean_bulk'
           ? (opts.unit === 'kg' ? 0.3 : 0.65)
           : opts.goalType === 'cut'
@@ -4268,6 +4902,7 @@
               <span class="mono" style="font-size:11px;color:var(--text-secondary);font-weight:500;margin-left:8px;">${h.dateISO}</span>
             </div>
             <div style="display:flex;align-items:center;gap:6px;">
+              ${h.durationSec > 0 ? `<span class="bio-badge badge-muted mono">${formatTime(h.durationSec)}</span>` : ''}
               ${h.prsHit > 0 ? `<span class="bio-badge badge-fuel">★ ${h.prsHit} PR</span>` : ''}
               <span class="bio-badge badge-strain">${h.totalSets} sets</span>
             </div>
@@ -4286,6 +4921,7 @@
 
     // ==================== TAB 5: PROFILE (SETTINGS & PORTABILITY) ====================
     function renderSettingsTab() {
+      renderCloudSyncUI();
       document.getElementById('settings-auto-timer').checked = !!state.autoTimer;
       document.getElementById('settings-unit').value = state.profile.unit;
       document.getElementById('settings-goal').value = state.profile.goal;
@@ -4298,35 +4934,79 @@
 
     function changeUnitPreference(newUnit) {
       const oldUnit = state.profile.unit;
-      if (newUnit === oldUnit) return;
+      if (newUnit === oldUnit || (newUnit !== 'kg' && newUnit !== 'lbs')) return;
 
       const factor = newUnit === 'lbs' ? 2.20462 : (1 / 2.20462);
       const roundStep = (v) => Math.round((v * factor) / 0.5) * 0.5;
+      const roundTenth = (v) => +(Math.round(v * factor * 10) / 10).toFixed(1);
 
       state.profile.unit = newUnit;
-      state.profile.weight = roundStep(state.profile.weight);
+      state.profile.weight = roundTenth(state.profile.weight);
+      state.profile.updatedAt = Date.now();
+      // Unit conversion must NOT bump record updatedAt (only profile.updatedAt above)
       state.days.forEach(d => d.exercises.forEach(ex => ex.sets.forEach(s => {
         s.weight = roundStep(s.weight);
       })));
       state.bodyweightLogs.forEach(l => {
-        l.weight = roundStep(l.weight);
+        l.weight = roundTenth(l.weight);
+      });
+      state.history.forEach(h => {
+        let vol = 0;
+        (h.exercises || []).forEach(ex => {
+          (ex.sets || []).forEach(s => {
+            s.weight = roundStep(s.weight);
+            vol += s.weight * (s.reps || 0);
+          });
+        });
+        h.totalVolume = vol > 0 ? Math.round(vol) : Math.round((h.totalVolume || 0) * factor);
+      });
+      Object.keys(state.prs || {}).forEach(lift => {
+        state.prs[lift] = roundTenth(state.prs[lift]);
       });
 
       saveAppState();
       renderAll();
-      showToast(`Converted all loads to ${newUnit.toUpperCase()}`);
+      showToast(`Converted all loads & history to ${newUnit.toUpperCase()}`);
     }
 
     function saveManualSettings() {
+      const daysVal = parseInt(document.getElementById('settings-days').value, 10);
+      const kcalVal = parseInt(document.getElementById('settings-kcal').value, 10);
+      const protVal = parseInt(document.getElementById('settings-protein').value, 10);
+      const carbsVal = parseInt(document.getElementById('settings-carbs').value, 10);
+      const fatsVal = parseInt(document.getElementById('settings-fats').value, 10);
+
+      if (isNaN(daysVal) || daysVal < 1 || daysVal > 7) {
+        showToast('Weekly sessions goal must be 1–7');
+        return;
+      }
+      if (isNaN(kcalVal) || kcalVal < 800 || kcalVal > 15000) {
+        showToast('Daily calorie target must be 800–15,000 kcal');
+        return;
+      }
+      if (isNaN(protVal) || protVal < 10 || protVal > 1000) {
+        showToast('Protein target must be 10–1,000g');
+        return;
+      }
+      if (isNaN(carbsVal) || carbsVal < 0 || carbsVal > 2500) {
+        showToast('Carbs target must be 0–2,500g');
+        return;
+      }
+      if (isNaN(fatsVal) || fatsVal < 5 || fatsVal > 800) {
+        showToast('Fats target must be 5–800g');
+        return;
+      }
+
       state.profile.goal = document.getElementById('settings-goal').value;
-      state.profile.daysPerWeek = Math.max(1, Math.min(7, parseInt(document.getElementById('settings-days').value, 10) || 3));
-      state.profile.kcalTarget = parseInt(document.getElementById('settings-kcal').value, 10) || 2500;
-      state.profile.proteinTarget = parseInt(document.getElementById('settings-protein').value, 10) || 150;
-      state.profile.carbsTarget = parseInt(document.getElementById('settings-carbs').value, 10) || 280;
-      state.profile.fatsTarget = parseInt(document.getElementById('settings-fats').value, 10) || 75;
+      state.profile.daysPerWeek = daysVal;
+      state.profile.kcalTarget = kcalVal;
+      state.profile.proteinTarget = protVal;
+      state.profile.carbsTarget = carbsVal;
+      state.profile.fatsTarget = fatsVal;
+      state.profile.updatedAt = Date.now();
 
       saveAppState();
-      updateHeaderLabels();
+      renderAll();
       showToast('Biometric targets saved');
     }
 
@@ -4336,6 +5016,144 @@
       showToast('JSON backup exported');
     }
 
+    function sanitizeImportedState(imported) {
+      if (!imported || typeof imported !== 'object' || !imported.profile || !Array.isArray(imported.days) || imported.days.length === 0) {
+        throw new Error('Invalid backup format');
+      }
+      const unit = imported.profile.unit === 'lbs' ? 'lbs' : 'kg';
+      const minW = unit === 'lbs' ? 44 : 20;
+      const maxW = unit === 'lbs' ? 770 : 350;
+      const clampNum = (v, min, max, fallback) => {
+        const n = Number(v);
+        return Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : fallback;
+      };
+      const cleanTs = (v) => {
+        const n = Number(v);
+        return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+      };
+
+      const cleanProfile = {
+        ...state.profile,
+        ...imported.profile,
+        unit,
+        weight: clampNum(imported.profile.weight, minW, maxW, unit === 'lbs' ? 160 : 72),
+        height: clampNum(imported.profile.height, 80, 260, 178),
+        age: Math.round(clampNum(imported.profile.age, 10, 110, 25)),
+        daysPerWeek: Math.round(clampNum(imported.profile.daysPerWeek, 1, 7, 3)),
+        kcalTarget: Math.round(clampNum(imported.profile.kcalTarget, 800, 15000, 2500)),
+        proteinTarget: Math.round(clampNum(imported.profile.proteinTarget, 10, 1000, 150)),
+        carbsTarget: Math.round(clampNum(imported.profile.carbsTarget, 0, 2500, 280)),
+        fatsTarget: Math.round(clampNum(imported.profile.fatsTarget, 5, 800, 75)),
+        updatedAt: cleanTs(imported.profile.updatedAt)
+      };
+
+      const cleanDays = imported.days.map((d, i) => ({
+        id: String(d && d.id || uid('day')),
+        name: String(d && d.name || '').trim() || `Day ${i + 1}`,
+        updatedAt: cleanTs(d && d.updatedAt),
+        exercises: Array.isArray(d && d.exercises) ? d.exercises.map(ex => ({
+          id: String(ex && ex.id || uid('ex')),
+          name: String(ex && ex.name || 'Movement').trim() || 'Movement',
+          muscle: String(ex && ex.muscle || 'Chest'),
+          targetReps: String(ex && ex.targetReps || '8-12'),
+          rest: Math.round(clampNum(ex && ex.rest, 10, 600, 90)),
+          cue: String(ex && ex.cue || ''),
+          sets: Array.isArray(ex && ex.sets) && ex.sets.length > 0
+            ? ex.sets.map(s => ({
+                weight: clampNum(s && s.weight, 0, 2000, 0),
+                reps: Math.round(clampNum(s && s.reps, 1, 500, 8)),
+                done: Boolean(s && s.done)
+              }))
+            : [{ weight: 20, reps: 8, done: false }]
+        })) : []
+      }));
+
+      const cleanPresets = Array.isArray(imported.mealPresets)
+        ? imported.mealPresets.map(p => ({
+            id: String(p && p.id || uid('mp')),
+            name: String(p && p.name || 'Meal').trim() || 'Meal',
+            kcal: Math.round(clampNum(p && p.kcal, 1, 10000, 250)),
+            protein: Math.round(clampNum(p && p.protein, 0, 500, 20)),
+            carbs: Math.round(clampNum(p && p.carbs, 0, 1000, 20)),
+            fats: Math.round(clampNum(p && p.fats, 0, 500, 8)),
+            updatedAt: cleanTs(p && p.updatedAt)
+          }))
+        : DEFAULT_MEAL_PRESETS.map(p => ({ ...p, updatedAt: 0 }));
+
+      const cleanNutri = {};
+      if (imported.nutritionLogs && typeof imported.nutritionLogs === 'object') {
+        Object.keys(imported.nutritionLogs).forEach(dateKey => {
+          if (Array.isArray(imported.nutritionLogs[dateKey])) {
+            cleanNutri[String(dateKey)] = imported.nutritionLogs[dateKey].map(item => ({
+              id: String(item && item.id || uid('ne')),
+              label: String(item && item.label || 'Fuel Entry'),
+              kcal: Math.round(clampNum(item && item.kcal, 0, 15000, 0)),
+              protein: Math.round(clampNum(item && item.protein, 0, 1000, 0)),
+              carbs: Math.round(clampNum(item && item.carbs, 0, 2000, 0)),
+              fats: Math.round(clampNum(item && item.fats, 0, 1000, 0)),
+              updatedAt: cleanTs(item && item.updatedAt)
+            }));
+          }
+        });
+      }
+
+      const cleanHistory = Array.isArray(imported.history)
+        ? imported.history.filter(h => h && typeof h === 'object').map(h => ({
+            ...h,
+            id: String(h.id || uid('hist')),
+            updatedAt: cleanTs(h.updatedAt)
+          }))
+        : [];
+
+      const cleanPrs = (imported.prs && typeof imported.prs === 'object') ? { ...imported.prs } : {};
+      const cleanPrsUpdatedAt = {};
+      if (imported.prsUpdatedAt && typeof imported.prsUpdatedAt === 'object') {
+        Object.keys(imported.prsUpdatedAt).forEach(k => {
+          cleanPrsUpdatedAt[String(k)] = cleanTs(imported.prsUpdatedAt[k]);
+        });
+      }
+
+      const cleanTombstones = Array.isArray(imported.tombstones)
+        ? imported.tombstones
+            .filter(t => t && typeof t === 'object' && typeof t.collection === 'string' && t.id !== undefined && t.id !== null)
+            .map(t => ({
+              collection: t.collection,
+              id: String(t.id),
+              deletedAt: cleanTs(t.deletedAt)
+            }))
+        : [];
+
+      const rawActiveIdx = Number.isInteger(imported.activeDayIndex) ? imported.activeDayIndex : 0;
+      const safeActiveDayIndex = Math.max(0, Math.min(cleanDays.length - 1, rawActiveIdx));
+      const rawBuilderIdx = Number.isInteger(imported.builderDayIndex) ? imported.builderDayIndex : 0;
+      const safeBuilderDayIndex = Math.max(0, Math.min(cleanDays.length - 1, rawBuilderIdx));
+
+      return {
+        ...state,
+        ...imported,
+        onboarded: true,
+        activeDayIndex: safeActiveDayIndex,
+        builderDayIndex: safeBuilderDayIndex,
+        autoTimer: typeof imported.autoTimer === 'boolean' ? imported.autoTimer : false,
+        settingsUpdatedAt: cleanTs(imported.settingsUpdatedAt),
+        profile: cleanProfile,
+        days: cleanDays,
+        history: cleanHistory,
+        bodyweightLogs: Array.isArray(imported.bodyweightLogs)
+          ? imported.bodyweightLogs.filter(b => b && typeof b.dateISO === 'string').map(b => ({
+              dateISO: b.dateISO,
+              weight: clampNum(b.weight, minW, maxW, cleanProfile.weight),
+              updatedAt: cleanTs(b.updatedAt)
+            }))
+          : [],
+        mealPresets: cleanPresets,
+        nutritionLogs: cleanNutri,
+        prs: cleanPrs,
+        prsUpdatedAt: cleanPrsUpdatedAt,
+        tombstones: cleanTombstones
+      };
+    }
+
     function importJSONBackup(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -4343,10 +5161,7 @@
       reader.onload = (e) => {
         try {
           const imported = JSON.parse(e.target.result);
-          if (!imported.profile || !Array.isArray(imported.days)) {
-            throw new Error('Invalid backup format');
-          }
-          state = { ...state, ...imported, onboarded: true };
+          state = sanitizeImportedState(imported);
           saveAppState();
           renderAll();
           showToast('Biometric data restored');
@@ -4404,6 +5219,27 @@
     }
 
     // ==================== HELPERS & INIT ====================
+    let uidSeq = 0;
+    function uid(prefix) {
+      uidSeq = (uidSeq + 1) % 1000000;
+      return `${prefix}_${Date.now().toString(36)}_${uidSeq.toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    function estimate1RM(weight, reps) {
+      const w = Number(weight) || 0;
+      const r = Number(reps) || 0;
+      if (w <= 0 || r <= 0) return 0;
+      if (r === 1) return w;
+      const effectiveReps = Math.min(15, r);
+      return w * (1 + effectiveReps / 30);
+    }
+
+    function formatTargetReps(val) {
+      const s = String(val || '').trim();
+      if (!s) return '8-12 reps';
+      return /[a-zA-Z]/.test(s) ? s : `${s} reps`;
+    }
+
     function getLocalDateISO(dateObj) {
       const y = dateObj.getFullYear();
       const m = String(dateObj.getMonth() + 1).padStart(2, '0');
@@ -4416,7 +5252,16 @@
     }
 
     function escapeAttr(str) {
-      return String(str).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+      return escapeHTML(str);
+    }
+
+    function escapeJSAttr(str) {
+      const jsEscaped = String(str)
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/\r/g, '\\r')
+        .replace(/\n/g, '\\n');
+      return jsEscaped.replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
     }
 
     function updateHeaderLabels() {
@@ -4426,7 +5271,8 @@
         recomp: 'Body Recomp',
         strength: 'Peak Strength'
       };
-      document.getElementById('header-goal-label').textContent = `${goalNames[state.profile.goal] || 'Calibrated'} · ${state.profile.kcalTarget} kcal`;
+      const safeKcal = Math.max(800, state.profile.kcalTarget || 2500);
+      document.getElementById('header-goal-label').textContent = `${goalNames[state.profile.goal] || 'Calibrated'} · ${safeKcal} kcal`;
       document.querySelectorAll('.unit-label').forEach(el => {
         el.textContent = state.profile.unit;
       });
@@ -4442,21 +5288,453 @@
       renderSettingsTab();
     }
 
+    // ==================== OPTIONAL CLOUD SYNC (LAZY-LOADED) ====================
+    let cloudSyncLoadPromise = null;
+    let cloudSyncInitialized = false;
+    let cloudSyncStatusSubscribed = false;
+    let cloudSyncBusyAction = false;
+    let cloudAuthFeedback = { text: '', kind: '' }; // kind: '' | 'info' | 'success' | 'error'
+    let cloudSyncState = {
+      state: 'signed-out', // 'signed-out' | 'syncing' | 'synced' | 'offline' | 'error'
+      user: null,
+      lastSyncedAt: null,
+      message: ''
+    };
+
+    function isCloudConfigured() {
+      const cfg = window.APEX_CLOUD_CONFIG;
+      return Boolean(
+        cfg &&
+        typeof cfg.supabaseUrl === 'string' && cfg.supabaseUrl.trim().length > 0 &&
+        typeof cfg.supabaseAnonKey === 'string' && cfg.supabaseAnonKey.trim().length > 0
+      );
+    }
+
+    function hasSavedSessionHint() {
+      try {
+        return localStorage.getItem('apex_cloud_session_hint') === '1';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function hasAuthRedirectInUrl() {
+      try {
+        const search = window.location && window.location.search ? window.location.search : '';
+        const hash = window.location && window.location.hash ? window.location.hash : '';
+        return /[?&]code=/.test(search)
+          || /[#&]access_token=/.test(hash)
+          || /[?&]error_description=/.test(search)
+          || /[#&]error_description=/.test(hash);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function formatLastSynced(ts) {
+      if (!ts) return 'Not synced yet';
+      const ms = typeof ts === 'number' ? ts : Date.parse(ts);
+      if (!Number.isFinite(ms)) return 'Not synced yet';
+      const diffSec = Math.max(0, Math.floor((Date.now() - ms) / 1000));
+      if (diffSec < 15) return 'Just now';
+      if (diffSec < 60) return `${diffSec}s ago`;
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `${diffMin}m ago`;
+      const d = new Date(ms);
+      return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function setCloudFeedback(text, kind = 'info') {
+      cloudAuthFeedback = { text: text || '', kind: kind || '' };
+      renderCloudSyncUI();
+    }
+
+    function handleCloudStatusUpdate(status) {
+      if (!status || typeof status !== 'object') return;
+      const prevState = cloudSyncState.state;
+      const nextState = status.state || 'signed-out';
+      const fallbackUser = (window.ApexSync && typeof window.ApexSync.getUser === 'function')
+        ? window.ApexSync.getUser()
+        : cloudSyncState.user;
+      const nextUser = nextState === 'signed-out'
+        ? null
+        : (status.user !== undefined ? status.user : fallbackUser);
+      const nextLastSynced = status.lastSyncedAt !== undefined
+        ? status.lastSyncedAt
+        : (nextState === 'signed-out' ? null : cloudSyncState.lastSyncedAt);
+
+      cloudSyncState = {
+        state: nextState,
+        user: nextUser || null,
+        lastSyncedAt: nextLastSynced || null,
+        message: status.message || ''
+      };
+
+      if (cloudSyncState.user) {
+        cloudAuthFeedback = { text: '', kind: '' };
+      } else if (nextState === 'error' && cloudSyncState.message) {
+        cloudAuthFeedback = { text: cloudSyncState.message, kind: 'error' };
+      }
+
+      if (nextState !== 'syncing') {
+        cloudSyncBusyAction = false;
+      }
+
+      renderCloudSyncUI();
+
+      if (nextState === 'error' && cloudSyncState.message && prevState !== 'error') {
+        showToast(cloudSyncState.message);
+      }
+    }
+
+    function subscribeAndInitCloudSync() {
+      if (!window.ApexSync) {
+        return Promise.reject(new Error('Cloud sync module unavailable'));
+      }
+      if (!cloudSyncStatusSubscribed && typeof window.ApexSync.onStatus === 'function') {
+        cloudSyncStatusSubscribed = true;
+        window.ApexSync.onStatus(handleCloudStatusUpdate);
+      }
+      if (!cloudSyncInitialized && typeof window.ApexSync.init === 'function') {
+        cloudSyncInitialized = true;
+        return Promise.resolve(window.ApexSync.init(window.APEX_CLOUD_CONFIG)).then(() => {
+          if (!cloudSyncState.user && typeof window.ApexSync.getUser === 'function') {
+            const u = window.ApexSync.getUser();
+            if (u) {
+              cloudSyncState.user = u;
+              if (cloudSyncState.state === 'signed-out') cloudSyncState.state = 'synced';
+              renderCloudSyncUI();
+            }
+          }
+          return window.ApexSync;
+        }).catch(err => {
+          cloudSyncInitialized = false;
+          throw err;
+        });
+      }
+      return Promise.resolve(window.ApexSync);
+    }
+
+    function ensureCloudSyncLoaded() {
+      if (!isCloudConfigured()) {
+        return Promise.reject(new Error('Cloud sync not configured yet'));
+      }
+      if (window.ApexSync) {
+        return subscribeAndInitCloudSync();
+      }
+      if (cloudSyncLoadPromise) {
+        return cloudSyncLoadPromise;
+      }
+      cloudSyncLoadPromise = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'cloud-sync.js';
+        script.async = true;
+        script.onload = () => {
+          subscribeAndInitCloudSync().then(resolve).catch(err => {
+            cloudSyncLoadPromise = null;
+            reject(err);
+          });
+        };
+        script.onerror = () => {
+          cloudSyncLoadPromise = null;
+          if (script.parentNode) script.parentNode.removeChild(script);
+          reject(new Error('Could not load cloud sync. Check your connection and try again.'));
+        };
+        document.head.appendChild(script);
+      });
+      return cloudSyncLoadPromise;
+    }
+
+    function renderCloudSyncUI() {
+      const card = document.getElementById('cloud-sync-card');
+      const headerPill = document.getElementById('header-sync-pill');
+      const headerLabel = document.getElementById('header-sync-label');
+      if (!card) return;
+
+      const configured = isCloudConfigured();
+      const user = cloudSyncState.user;
+      const syncStatus = cloudSyncState.state || 'signed-out';
+
+      const statusBadge = document.getElementById('cloud-status-badge');
+      const notConfiguredBanner = document.getElementById('cloud-not-configured-banner');
+      const authFeedbackEl = document.getElementById('cloud-auth-feedback');
+      const signedOutView = document.getElementById('cloud-signed-out-view');
+      const signedOutControls = document.getElementById('cloud-signed-out-controls');
+      const signedInView = document.getElementById('cloud-signed-in-view');
+      const emailInput = document.getElementById('cloud-email-input');
+      const emailBtn = document.getElementById('cloud-email-btn');
+      const googleBtn = document.getElementById('cloud-google-btn');
+      const appleBtn = document.getElementById('cloud-apple-btn');
+      const userEmailEl = document.getElementById('cloud-user-email');
+      const stateTextEl = document.getElementById('cloud-sync-state-text');
+      const lastSyncedEl = document.getElementById('cloud-last-synced');
+      const signedInMsgEl = document.getElementById('cloud-signed-in-message');
+      const syncNowBtn = document.getElementById('cloud-sync-now-btn');
+      const signOutBtn = document.getElementById('cloud-sign-out-btn');
+
+      const statusMeta = {
+        synced: { pillClass: 'sync-synced', pillText: 'Synced', badgeClass: 'badge-recovery', badgeText: 'Synced', label: 'Cloud backup up to date' },
+        syncing: { pillClass: 'sync-syncing', pillText: 'Syncing', badgeClass: 'badge-strain', badgeText: 'Syncing…', label: 'Syncing changes…' },
+        offline: { pillClass: 'sync-offline', pillText: 'Offline', badgeClass: 'badge-fuel', badgeText: 'Offline', label: 'Offline — changes queued locally' },
+        error: { pillClass: 'sync-error', pillText: 'Error', badgeClass: 'badge-danger', badgeText: 'Sync Error', label: 'Sync error — local data safe' }
+      };
+
+      if (user) {
+        const meta = statusMeta[syncStatus] || statusMeta.synced;
+        if (headerPill) {
+          headerPill.classList.remove('hidden', 'sync-synced', 'sync-syncing', 'sync-offline', 'sync-error');
+          headerPill.classList.add(meta.pillClass);
+          headerPill.title = `Cloud Sync: ${meta.label}`;
+        }
+        if (headerLabel) headerLabel.textContent = meta.pillText;
+
+        if (statusBadge) {
+          statusBadge.className = `bio-badge ${meta.badgeClass}`;
+          statusBadge.textContent = meta.badgeText;
+        }
+        if (notConfiguredBanner) notConfiguredBanner.classList.add('hidden');
+        if (authFeedbackEl) authFeedbackEl.classList.add('hidden');
+        if (signedOutView) signedOutView.classList.add('hidden');
+        if (signedInView) signedInView.classList.remove('hidden');
+
+        if (userEmailEl) userEmailEl.textContent = user.email || user.id || 'Signed-in account';
+        if (stateTextEl) stateTextEl.textContent = meta.label;
+        if (lastSyncedEl) lastSyncedEl.textContent = `Last synced: ${formatLastSynced(cloudSyncState.lastSyncedAt)}`;
+
+        if (signedInMsgEl) {
+          if (cloudSyncState.message) {
+            signedInMsgEl.textContent = cloudSyncState.message;
+            signedInMsgEl.className = `cloud-banner ${syncStatus === 'error' ? 'banner-error' : 'banner-info'}`;
+          } else {
+            signedInMsgEl.className = 'cloud-banner hidden';
+            signedInMsgEl.textContent = '';
+          }
+        }
+
+        const isSyncing = syncStatus === 'syncing' || cloudSyncBusyAction;
+        if (syncNowBtn) {
+          syncNowBtn.disabled = isSyncing;
+          syncNowBtn.textContent = syncStatus === 'syncing' ? 'Syncing…' : 'Sync now';
+        }
+        if (signOutBtn) {
+          signOutBtn.disabled = cloudSyncBusyAction;
+        }
+        return;
+      }
+
+      // Signed-out state
+      if (headerPill) {
+        headerPill.classList.add('hidden');
+        headerPill.classList.remove('sync-synced', 'sync-syncing', 'sync-offline', 'sync-error');
+      }
+      if (signedInView) signedInView.classList.add('hidden');
+      if (signedOutView) signedOutView.classList.remove('hidden');
+
+      if (notConfiguredBanner) {
+        notConfiguredBanner.classList.toggle('hidden', configured);
+      }
+
+      if (statusBadge) {
+        if (!configured) {
+          statusBadge.className = 'bio-badge badge-muted';
+          statusBadge.textContent = 'Not Configured';
+        } else if (syncStatus === 'error') {
+          statusBadge.className = 'bio-badge badge-danger';
+          statusBadge.textContent = 'Sync Error';
+        } else {
+          statusBadge.className = 'bio-badge badge-muted';
+          statusBadge.textContent = 'Local Only';
+        }
+      }
+
+      const disableControls = !configured || cloudSyncBusyAction;
+      if (signedOutControls) signedOutControls.classList.toggle('cloud-controls-disabled', !configured);
+      if (emailInput) emailInput.disabled = disableControls;
+      if (emailBtn) emailBtn.disabled = disableControls;
+      if (googleBtn) googleBtn.disabled = disableControls;
+      if (appleBtn) appleBtn.disabled = disableControls;
+
+      if (authFeedbackEl) {
+        if (configured && cloudAuthFeedback.text) {
+          const kindClass = cloudAuthFeedback.kind === 'error'
+            ? 'banner-error'
+            : cloudAuthFeedback.kind === 'success'
+              ? 'banner-success'
+              : 'banner-info';
+          authFeedbackEl.textContent = cloudAuthFeedback.text;
+          authFeedbackEl.className = `cloud-banner ${kindClass}`;
+        } else {
+          authFeedbackEl.className = 'cloud-banner hidden';
+          authFeedbackEl.textContent = '';
+        }
+      }
+    }
+
+    async function cloudSignInEmail() {
+      if (!isCloudConfigured()) {
+        showToast('Cloud sync not configured yet');
+        return;
+      }
+      const input = document.getElementById('cloud-email-input');
+      const email = input ? input.value.trim() : '';
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showToast('Enter a valid email address');
+        if (input) input.focus();
+        return;
+      }
+      cloudSyncBusyAction = true;
+      setCloudFeedback('Sending sign-in link…', 'info');
+      try {
+        const sync = await ensureCloudSyncLoaded();
+        const res = await sync.signInWithEmail(email);
+        if (res && res.error) {
+          throw (res.error instanceof Error ? res.error : new Error(res.error.message || String(res.error)));
+        }
+        cloudSyncBusyAction = false;
+        if (cloudSyncState.state === 'error') {
+          const msg = cloudSyncState.message || 'Could not send sign-in link';
+          setCloudFeedback(msg, 'error');
+        } else {
+          setCloudFeedback(`Sign-in link sent to ${email}. Open it on this device to finish signing in.`, 'success');
+          showToast('Sign-in link sent');
+        }
+      } catch (err) {
+        cloudSyncBusyAction = false;
+        const msg = (err && err.message) || 'Could not send sign-in link';
+        setCloudFeedback(msg, 'error');
+        showToast(msg);
+      }
+    }
+
+    async function cloudSignInOAuth(provider) {
+      if (!isCloudConfigured()) {
+        showToast('Cloud sync not configured yet');
+        return;
+      }
+      const label = provider === 'apple' ? 'Apple' : 'Google';
+      cloudSyncBusyAction = true;
+      setCloudFeedback(`Connecting to ${label}…`, 'info');
+      try {
+        const sync = await ensureCloudSyncLoaded();
+        const res = provider === 'apple'
+          ? await sync.signInWithApple()
+          : await sync.signInWithGoogle();
+        if (res && res.error) {
+          throw (res.error instanceof Error ? res.error : new Error(res.error.message || String(res.error)));
+        }
+        cloudSyncBusyAction = false;
+        if (cloudSyncState.state === 'error') {
+          const msg = cloudSyncState.message || `Could not sign in with ${label}`;
+          setCloudFeedback(msg, 'error');
+        } else {
+          renderCloudSyncUI();
+        }
+      } catch (err) {
+        cloudSyncBusyAction = false;
+        const msg = (err && err.message) || `Could not sign in with ${label}`;
+        setCloudFeedback(msg, 'error');
+        showToast(msg);
+      }
+    }
+
+    async function cloudSyncNow() {
+      if (!cloudSyncState.user) return;
+      cloudSyncBusyAction = true;
+      renderCloudSyncUI();
+      try {
+        const sync = window.ApexSync ? await subscribeAndInitCloudSync() : await ensureCloudSyncLoaded();
+        const res = await sync.syncNow();
+        cloudSyncBusyAction = false;
+        renderCloudSyncUI();
+        if (cloudSyncState.state === 'offline') {
+          showToast(cloudSyncState.message || 'Offline — changes saved locally');
+        } else if (res && typeof res === 'object' && cloudSyncState.state === 'synced') {
+          const pulled = Number(res.pulled) || 0;
+          const pushed = Number(res.pushed) || 0;
+          showToast(pulled || pushed ? `Synced (${pulled} pulled, ${pushed} pushed)` : 'Everything up to date');
+        }
+      } catch (err) {
+        cloudSyncBusyAction = false;
+        const msg = (err && err.message) || 'Sync failed — local data safe';
+        handleCloudStatusUpdate({ state: 'error', user: cloudSyncState.user, lastSyncedAt: cloudSyncState.lastSyncedAt, message: msg });
+      }
+    }
+
+    async function cloudSignOut() {
+      cloudSyncBusyAction = true;
+      renderCloudSyncUI();
+      try {
+        if (window.ApexSync && typeof window.ApexSync.signOut === 'function') {
+          await window.ApexSync.signOut();
+        }
+      } catch (err) {
+        cloudSyncBusyAction = false;
+        const msg = (err && err.message) || 'Sign out failed';
+        showToast(msg);
+        renderCloudSyncUI();
+        return;
+      }
+      cloudSyncBusyAction = false;
+      cloudAuthFeedback = { text: '', kind: '' };
+      handleCloudStatusUpdate({ state: 'signed-out', user: null, lastSyncedAt: null, message: '' });
+      showToast('Signed out — local data kept');
+    }
+
+    // ==================== PUBLIC APP INTERFACE FOR CLOUD SYNC ====================
+    window.ApexApp = {
+      getState() {
+        return state;
+      },
+      replaceState(newState) {
+        const sanitized = sanitizeImportedState(newState);
+        sanitized.onboarded = newState && typeof newState.onboarded === 'boolean' ? newState.onboarded : true;
+        sanitized.autoTimer = newState && typeof newState.autoTimer === 'boolean' ? newState.autoTimer : Boolean(state.autoTimer);
+        state = sanitized;
+        saveLocal();
+        const obEl = document.getElementById('onboarding-screen');
+        if (obEl && state.onboarded) obEl.classList.remove('open');
+        renderAll();
+      },
+      saveLocal,
+      onLocalChange(cb) {
+        if (typeof cb === 'function' && !localChangeListeners.includes(cb)) {
+          localChangeListeners.push(cb);
+        }
+        return () => {
+          const idx = localChangeListeners.indexOf(cb);
+          if (idx >= 0) localChangeListeners.splice(idx, 1);
+        };
+      },
+      showToast
+    };
+
+    let resizeRaf = null;
     window.addEventListener('resize', () => {
-      if (state.activeTab === 'progress') {
+      if (state.activeTab !== 'progress') return;
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(() => {
         renderBodyweightSection();
         renderStrengthChart();
-      }
+      });
     });
 
     window.addEventListener('DOMContentLoaded', () => {
       loadAppState();
-      startSessionStopwatch();
       if (!state.onboarded || !state.days.length) {
         openOnboarding(false);
       } else {
+        const activeDay = state.days[state.activeDayIndex];
+        if (activeDay && activeDay.exercises.some(ex => ex.sets.some(s => s.done))) {
+          startSessionStopwatch();
+        }
         renderAll();
         switchTab(state.activeTab || 'workout');
+      }
+      renderCloudSyncUI();
+      if (isCloudConfigured() && (hasSavedSessionHint() || hasAuthRedirectInUrl())) {
+        ensureCloudSyncLoaded().catch(() => {
+          setCloudFeedback('Cloud sync offline — working locally.', 'info');
+        });
       }
     });
   </script>
