@@ -2366,11 +2366,12 @@
     // ==================== OPTIONAL CLOUD SYNC CONFIG ====================
     // Leave both values empty for 100% offline local-only mode.
     // To enable optional Supabase cloud login & sync, paste your Supabase
-    // Project URL and public anon key below (see docs/SUPABASE_SETUP.md).
-    // Never paste your service_role key here — only the public anon key.
+    // Project URL (base origin, without /rest/v1/) and public anon or
+    // publishable key below (see docs/SUPABASE_SETUP.md).
+    // Never paste your service_role or sb_secret_ key here — only the public key.
     window.APEX_CLOUD_CONFIG = {
-      supabaseUrl: '',
-      supabaseAnonKey: ''
+      supabaseUrl: 'https://nbaxodcfthwhlkyrvuey.supabase.co',
+      supabaseAnonKey: 'sb_publishable__dkl41EpXcbeVja-Hu7Y0g_DfgmpZyW'
     };
 
     // ==================== PWA ICON & MANIFEST GENERATOR ====================
@@ -5322,10 +5323,8 @@
       try {
         const search = window.location && window.location.search ? window.location.search : '';
         const hash = window.location && window.location.hash ? window.location.hash : '';
-        return /[?&]code=/.test(search)
-          || /[#&]access_token=/.test(hash)
-          || /[?&]error_description=/.test(search)
-          || /[#&]error_description=/.test(hash);
+        return /[?&](code|token_hash|error|error_description)=/.test(search)
+          || /[#&](access_token|error|error_description)=/.test(hash);
       } catch (e) {
         return false;
       }
@@ -5586,6 +5585,8 @@
       setCloudFeedback('Sending sign-in link…', 'info');
       try {
         const sync = await ensureCloudSyncLoaded();
+        cloudSyncBusyAction = true;
+        renderCloudSyncUI();
         const res = await sync.signInWithEmail(email);
         if (res && res.error) {
           throw (res.error instanceof Error ? res.error : new Error(res.error.message || String(res.error)));
@@ -5616,6 +5617,8 @@
       setCloudFeedback(`Connecting to ${label}…`, 'info');
       try {
         const sync = await ensureCloudSyncLoaded();
+        cloudSyncBusyAction = true;
+        renderCloudSyncUI();
         const res = provider === 'apple'
           ? await sync.signInWithApple()
           : await sync.signInWithGoogle();

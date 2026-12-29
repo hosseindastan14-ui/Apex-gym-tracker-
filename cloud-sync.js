@@ -1,7 +1,7 @@
 (function (global) {
   'use strict';
 
-  var SUPABASE_CDN_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/+esm';
+  var SUPABASE_CDN_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
   var LB_PER_KG = 2.20462;
   var SESSION_HINT_KEY = 'apex_cloud_session_hint';
   var SYNC_META_PREFIX = 'apex_cloud_sync_meta_v1:';
@@ -994,6 +994,27 @@
       return { errorMessage: '' };
     }
 
+    // Token hash OTP verification (?token_hash=...&type=email|magiclink)
+    if (qMap.token_hash) {
+      try {
+        if (client.auth && typeof client.auth.verifyOtp === 'function') {
+          var verifyRes = await client.auth.verifyOtp({
+            token_hash: qMap.token_hash,
+            type: qMap.type || 'email'
+          });
+          if (verifyRes && verifyRes.error) {
+            stripAuthParamsFromUrl();
+            return { errorMessage: verifyRes.error.message || 'Authentication failed' };
+          }
+        }
+      } catch (e) {
+        stripAuthParamsFromUrl();
+        return { errorMessage: (e && e.message) ? e.message : 'Authentication failed' };
+      }
+      stripAuthParamsFromUrl();
+      return { errorMessage: '' };
+    }
+
     // Fallback for implicit hash redirect (#access_token=...&refresh_token=...)
     if (hMap.access_token && hMap.refresh_token) {
       try {
@@ -1018,19 +1039,28 @@
     return { errorMessage: '' };
   }
 
+  function normalizeSupabaseUrl(url) {
+    if (typeof url !== 'string') return '';
+    var trimmed = url.trim();
+    if (!trimmed) return '';
+    return trimmed
+      .replace(/\/(rest|auth|storage|realtime)\/v1\/?$/i, '')
+      .replace(/\/+$/, '');
+  }
+
   function isSameInitConfig(nextCfg) {
     if (!initialized || !activeConfig) return false;
     if (!nextCfg) return true;
     if (nextCfg.supabaseClient && nextCfg.supabaseClient !== activeConfig.supabaseClient) return false;
     if (typeof nextCfg.createClient === 'function' && nextCfg.createClient !== activeConfig.createClient) return false;
-    if (nextCfg.supabaseUrl && nextCfg.supabaseUrl.trim() !== activeConfig.supabaseUrl) return false;
+    if (nextCfg.supabaseUrl && normalizeSupabaseUrl(nextCfg.supabaseUrl) !== activeConfig.supabaseUrl) return false;
     if (nextCfg.supabaseAnonKey && nextCfg.supabaseAnonKey.trim() !== activeConfig.supabaseAnonKey) return false;
     return true;
   }
 
   function init(config) {
     var rawCfg = config || getGlobalConfig() || {};
-    var supabaseUrl = typeof rawCfg.supabaseUrl === 'string' ? rawCfg.supabaseUrl.trim() : '';
+    var supabaseUrl = normalizeSupabaseUrl(rawCfg.supabaseUrl);
     var supabaseAnonKey = typeof rawCfg.supabaseAnonKey === 'string' ? rawCfg.supabaseAnonKey.trim() : '';
 
     if (!supabaseUrl || !supabaseAnonKey) {
@@ -1205,6 +1235,14 @@
         });
         return { data: null, error: res.error };
       }
+      if (!currentUser && currentStatus.state !== 'signed-out') {
+        emitStatus({
+          state: 'signed-out',
+          user: null,
+          lastSyncedAt: null,
+          message: ''
+        });
+      }
       return { data: res ? res.data : null, error: null };
     } catch (err) {
       emitStatus({
@@ -1236,6 +1274,14 @@
           message: res.error.message || 'Sign-in failed'
         });
         return { data: null, error: res.error };
+      }
+      if (!currentUser && currentStatus.state !== 'signed-out') {
+        emitStatus({
+          state: 'signed-out',
+          user: null,
+          lastSyncedAt: null,
+          message: ''
+        });
       }
       return { data: res ? res.data : null, error: null };
     } catch (err) {
