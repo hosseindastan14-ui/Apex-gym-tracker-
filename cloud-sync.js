@@ -822,13 +822,15 @@
   var debounceTimer = null;
   var listenersBound = false;
   var authSubscription = null;
+  var passwordRecoveryPending = false;
   var statusListeners = new Set();
 
   var currentStatus = {
     state: 'signed-out',
     user: null,
     lastSyncedAt: null,
-    message: ''
+    message: '',
+    passwordRecovery: false
   };
 
   function cloneStatus(s) {
@@ -836,7 +838,8 @@
       state: s.state,
       user: s.user ? { id: s.user.id, email: s.user.email } : null,
       lastSyncedAt: s.lastSyncedAt,
-      message: s.message
+      message: s.message,
+      passwordRecovery: Boolean(s.passwordRecovery)
     };
   }
 
@@ -845,7 +848,8 @@
       state: next.state || 'signed-out',
       user: next.user ? { id: next.user.id, email: next.user.email } : null,
       lastSyncedAt: next.lastSyncedAt !== undefined ? next.lastSyncedAt : currentStatus.lastSyncedAt,
-      message: typeof next.message === 'string' ? next.message : ''
+      message: typeof next.message === 'string' ? next.message : '',
+      passwordRecovery: next.passwordRecovery !== undefined ? Boolean(next.passwordRecovery) : Boolean(passwordRecoveryPending)
     };
     var snapshot = cloneStatus(currentStatus);
     statusListeners.forEach(function (cb) {
@@ -1002,7 +1006,7 @@
       return { errorMessage: '' };
     }
 
-    // Token hash OTP verification (?token_hash=...&type=email|magiclink)
+    // Token hash OTP verification (?token_hash=...&type=email|magiclink|recovery)
     if (qMap.token_hash) {
       try {
         if (client.auth && typeof client.auth.verifyOtp === 'function') {
@@ -1014,6 +1018,9 @@
             stripAuthParamsFromUrl();
             return { errorMessage: verifyRes.error.message || 'Authentication failed' };
           }
+          if (qMap.type === 'recovery') {
+            passwordRecoveryPending = true;
+          }
         }
       } catch (e) {
         stripAuthParamsFromUrl();
@@ -1023,7 +1030,7 @@
       return { errorMessage: '' };
     }
 
-    // Fallback for implicit hash redirect (#access_token=...&refresh_token=...)
+    // Implicit hash redirect (#access_token=...&refresh_token=...)
     if (hMap.access_token && hMap.refresh_token) {
       try {
         if (client.auth && typeof client.auth.setSession === 'function') {
@@ -1034,6 +1041,9 @@
           if (setRes && setRes.error) {
             stripAuthParamsFromUrl();
             return { errorMessage: setRes.error.message || 'Authentication failed' };
+          }
+          if (hMap.type === 'recovery' || qMap.type === 'recovery') {
+            passwordRecoveryPending = true;
           }
         }
       } catch (e) {
@@ -1099,6 +1109,7 @@
     initialized = false;
     supabase = null;
     currentUser = null;
+    passwordRecoveryPending = false;
 
     var normalizedCfg = {
       supabaseUrl: supabaseUrl,
@@ -1136,19 +1147,31 @@
               var prevId = currentUser ? currentUser.id : null;
               currentUser = normalizeUser(session.user);
               setSessionHint(true);
-              if (event === 'SIGNED_IN' && prevId !== currentUser.id) {
+              if (event === 'PASSWORD_RECOVERY') {
+                passwordRecoveryPending = true;
+                emitStatus({
+                  state: currentStatus.state === 'signed-out' ? 'synced' : currentStatus.state,
+                  user: currentUser,
+                  lastSyncedAt: getLastSyncedAt(),
+                  message: '',
+                  passwordRecovery: true
+                });
+              }
+              if ((event === 'SIGNED_IN' || event === 'PASSWORD_RECOVERY') && prevId !== currentUser.id) {
                 syncNow();
               }
             } else if (event === 'SIGNED_OUT') {
               safeClearTimeout(debounceTimer);
               debounceTimer = null;
               currentUser = null;
+              passwordRecoveryPending = false;
               setSessionHint(false);
               emitStatus({
                 state: 'signed-out',
                 user: null,
                 lastSyncedAt: null,
-                message: ''
+                message: '',
+                passwordRecovery: false
               });
             }
           });
@@ -1263,6 +1286,271 @@
     }
   }
 
+  function formatAuthError(err, fallback) {
+    var raw = (err && err.message) ? String(err.message) : (typeof err === 'string' ? err : '');
+    var lower = raw.toLowerCase();
+    if (lower.indexOf('invalid login credentials') >= 0) {
+      return 'Incorrect email or password. If you previously used a magic link, tap "Forgot / Set Password" to set one.';
+    }
+    if (lower.indexOf('email not confirmed') >= 0) {
+      return 'Please confirm your email first — check your inbox for the confirmation link, then sign in.';
+    }
+    if (lower.indexOf('user already registered') >= 0 || lower.indexOf('already been registered') >= 0) {
+      return 'An account with this email already exists. Switch to Sign In or tap "Forgot / Set Password".';
+    }
+    if (lower.indexOf('password should be at least') >= 0 || lower.indexOf('at least 6 characters') >= 0) {
+      return 'Password must be at least 6 characters.';
+    }
+    return raw || fallback || 'Authentication failed';
+  }
+
+  async function signInWithPassword(email, password) {
+    var trimmed = typeof email === 'string' ? email.trim() : '';
+    var pwd = typeof password === 'string' ? password : '';
+    if (!trimmed || trimmed.indexOf('@') < 1) {
+      var invalidEmailErr = new Error('Please enter a valid email address');
+      emitStatus({
+        state: 'error',
+        user: currentUser,
+        lastSyncedAt: getLastSyncedAt(),
+        message: invalidEmailErr.message
+      });
+      return { data: null, error: invalidEmailErr };
+    }
+    if (!pwd) {
+      var missingPwdErr = new Error('Please enter your password');
+      emitStatus({
+        state: 'error',
+        user: currentUser,
+        lastSyncedAt: getLastSyncedAt(),
+        message: missingPwdErr.message
+      });
+      return { data: null, error: missingPwdErr };
+    }
+
+    var ready = await ensureReadyForAuth();
+    if (ready.error) return { data: null, error: ready.error };
+
+    try {
+      var res = await supabase.auth.signInWithPassword({
+        email: trimmed,
+        password: pwd
+      });
+      if (res && res.error) {
+        var errMsg = formatAuthError(res.error, 'Could not sign in');
+        emitStatus({
+          state: isNetworkError(res.error) ? 'offline' : 'error',
+          user: currentUser,
+          lastSyncedAt: getLastSyncedAt(),
+          message: errMsg
+        });
+        return { data: null, error: new Error(errMsg) };
+      }
+
+      var signedUser = (res && res.data && res.data.session && res.data.session.user)
+        ? res.data.session.user
+        : (res && res.data && res.data.user ? res.data.user : null);
+
+      if (signedUser) {
+        passwordRecoveryPending = false;
+        currentUser = normalizeUser(signedUser);
+        setSessionHint(true);
+        await syncNow();
+      } else if (!currentUser && currentStatus.state !== 'signed-out') {
+        emitStatus({
+          state: 'signed-out',
+          user: null,
+          lastSyncedAt: null,
+          message: ''
+        });
+      }
+
+      return { data: res ? res.data : null, error: null };
+    } catch (err) {
+      var caughtMsg = formatAuthError(err, 'Could not sign in');
+      emitStatus({
+        state: isNetworkError(err) ? 'offline' : 'error',
+        user: currentUser,
+        lastSyncedAt: getLastSyncedAt(),
+        message: caughtMsg
+      });
+      return { data: null, error: new Error(caughtMsg) };
+    }
+  }
+
+  async function signUpWithPassword(email, password) {
+    var trimmed = typeof email === 'string' ? email.trim() : '';
+    var pwd = typeof password === 'string' ? password : '';
+    if (!trimmed || trimmed.indexOf('@') < 1) {
+      var invalidEmailErr = new Error('Please enter a valid email address');
+      emitStatus({
+        state: 'error',
+        user: currentUser,
+        lastSyncedAt: getLastSyncedAt(),
+        message: invalidEmailErr.message
+      });
+      return { data: null, error: invalidEmailErr };
+    }
+    if (pwd.length < 6) {
+      var shortPwdErr = new Error('Password must be at least 6 characters.');
+      emitStatus({
+        state: 'error',
+        user: currentUser,
+        lastSyncedAt: getLastSyncedAt(),
+        message: shortPwdErr.message
+      });
+      return { data: null, error: shortPwdErr };
+    }
+
+    var ready = await ensureReadyForAuth();
+    if (ready.error) return { data: null, error: ready.error };
+
+    try {
+      var res = await supabase.auth.signUp({
+        email: trimmed,
+        password: pwd,
+        options: {
+          emailRedirectTo: getRedirectUrl()
+        }
+      });
+      if (res && res.error) {
+        var errMsg = formatAuthError(res.error, 'Could not create account');
+        emitStatus({
+          state: isNetworkError(res.error) ? 'offline' : 'error',
+          user: currentUser,
+          lastSyncedAt: getLastSyncedAt(),
+          message: errMsg
+        });
+        return { data: null, error: new Error(errMsg) };
+      }
+
+      var data = res ? res.data : null;
+      var session = data && data.session ? data.session : null;
+      var userObj = (session && session.user) ? session.user : (data && data.user ? data.user : null);
+
+      // Supabase returns an obfuscated user with empty identities[] when the email already exists and email confirmation is enabled
+      var alreadyExists = Boolean(
+        !session &&
+        userObj &&
+        Array.isArray(userObj.identities) &&
+        userObj.identities.length === 0
+      );
+
+      if (session && userObj) {
+        passwordRecoveryPending = false;
+        currentUser = normalizeUser(userObj);
+        setSessionHint(true);
+        await syncNow();
+        return { data: data, error: null, needsEmailConfirmation: false, alreadyExists: false };
+      }
+
+      if (!currentUser && currentStatus.state !== 'signed-out') {
+        emitStatus({
+          state: 'signed-out',
+          user: null,
+          lastSyncedAt: null,
+          message: ''
+        });
+      }
+
+      return {
+        data: data,
+        error: null,
+        needsEmailConfirmation: !alreadyExists,
+        alreadyExists: alreadyExists
+      };
+    } catch (err) {
+      var caughtMsg = formatAuthError(err, 'Could not create account');
+      emitStatus({
+        state: isNetworkError(err) ? 'offline' : 'error',
+        user: currentUser,
+        lastSyncedAt: getLastSyncedAt(),
+        message: caughtMsg
+      });
+      return { data: null, error: new Error(caughtMsg) };
+    }
+  }
+
+  async function resetPassword(email) {
+    var trimmed = typeof email === 'string' ? email.trim() : '';
+    if (!trimmed || trimmed.indexOf('@') < 1) {
+      var invalidEmailErr = new Error('Enter your email address first to send a password reset link');
+      emitStatus({
+        state: 'error',
+        user: currentUser,
+        lastSyncedAt: getLastSyncedAt(),
+        message: invalidEmailErr.message
+      });
+      return { data: null, error: invalidEmailErr };
+    }
+
+    var ready = await ensureReadyForAuth();
+    if (ready.error) return { data: null, error: ready.error };
+
+    try {
+      var res = await supabase.auth.resetPasswordForEmail(trimmed, {
+        redirectTo: getRedirectUrl()
+      });
+      if (res && res.error) {
+        var errMsg = formatAuthError(res.error, 'Could not send password reset email');
+        emitStatus({
+          state: isNetworkError(res.error) ? 'offline' : 'error',
+          user: currentUser,
+          lastSyncedAt: getLastSyncedAt(),
+          message: errMsg
+        });
+        return { data: null, error: new Error(errMsg) };
+      }
+      if (!currentUser && currentStatus.state !== 'signed-out') {
+        emitStatus({
+          state: 'signed-out',
+          user: null,
+          lastSyncedAt: null,
+          message: ''
+        });
+      }
+      return { data: res ? res.data : null, error: null };
+    } catch (err) {
+      var caughtMsg = formatAuthError(err, 'Could not send password reset email');
+      emitStatus({
+        state: isNetworkError(err) ? 'offline' : 'error',
+        user: currentUser,
+        lastSyncedAt: getLastSyncedAt(),
+        message: caughtMsg
+      });
+      return { data: null, error: new Error(caughtMsg) };
+    }
+  }
+
+  async function updatePassword(newPassword) {
+    var pwd = typeof newPassword === 'string' ? newPassword : '';
+    if (pwd.length < 6) {
+      return { data: null, error: new Error('Password must be at least 6 characters.') };
+    }
+
+    var ready = await ensureReadyForAuth();
+    if (ready.error) return { data: null, error: ready.error };
+
+    try {
+      var res = await supabase.auth.updateUser({ password: pwd });
+      if (res && res.error) {
+        var errMsg = formatAuthError(res.error, 'Could not update password');
+        return { data: null, error: new Error(errMsg) };
+      }
+      passwordRecoveryPending = false;
+      emitStatus({
+        state: currentStatus.state === 'error' ? 'synced' : currentStatus.state,
+        user: currentUser,
+        lastSyncedAt: getLastSyncedAt(),
+        message: '',
+        passwordRecovery: false
+      });
+      return { data: res ? res.data : null, error: null };
+    } catch (err) {
+      return { data: null, error: new Error(formatAuthError(err, 'Could not update password')) };
+    }
+  }
+
   async function signInWithProvider(provider) {
     var ready = await ensureReadyForAuth();
     if (ready.error) return { data: null, error: ready.error };
@@ -1315,6 +1603,7 @@
     safeClearTimeout(debounceTimer);
     debounceTimer = null;
     resyncRequested = false;
+    passwordRecoveryPending = false;
     setSessionHint(false);
 
     if (supabase && supabase.auth && typeof supabase.auth.signOut === 'function') {
@@ -1330,7 +1619,8 @@
       state: 'signed-out',
       user: null,
       lastSyncedAt: null,
-      message: ''
+      message: '',
+      passwordRecovery: false
     });
     return { error: null };
   }
@@ -1546,6 +1836,10 @@
   root.ApexSync = {
     init: init,
     signInWithEmail: signInWithEmail,
+    signInWithPassword: signInWithPassword,
+    signUpWithPassword: signUpWithPassword,
+    resetPassword: resetPassword,
+    updatePassword: updatePassword,
     signInWithGoogle: signInWithGoogle,
     signInWithApple: signInWithApple,
     signOut: signOut,
