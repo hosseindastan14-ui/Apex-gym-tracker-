@@ -1339,6 +1339,168 @@
       text-align: center;
       line-height: 1.45;
     }
+
+    .cloud-mode-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      margin-bottom: 14px;
+      background: rgba(11, 13, 17, 0.88);
+      border: 1px solid var(--border-specular);
+      border-radius: 14px;
+    }
+
+    .cloud-mode-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 9px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .cloud-mode-btn:hover:not(:disabled) {
+      color: var(--text-primary);
+    }
+
+    .cloud-mode-btn.active {
+      background: rgba(0, 210, 255, 0.14);
+      border-color: var(--strain-border);
+      color: var(--text-primary);
+      box-shadow: 0 2px 10px rgba(0, 210, 255, 0.12);
+    }
+
+    .cloud-mode-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .cloud-field-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .cloud-field-header .field-label {
+      margin-bottom: 0;
+    }
+
+    .cloud-inline-link {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--strain-cyan);
+      cursor: pointer;
+      opacity: 0.9;
+      transition: opacity 0.15s ease;
+    }
+
+    .cloud-inline-link:hover:not(:disabled) {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .cloud-inline-link:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .cloud-password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .cloud-password-input {
+      padding-right: 46px;
+    }
+
+    .cloud-password-toggle {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .cloud-password-toggle:hover:not(:disabled) {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .cloud-password-toggle:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .cloud-field-hint {
+      margin-top: 5px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .cloud-magic-btn {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      background: rgba(11, 13, 17, 0.55);
+      border-color: var(--border-specular);
+    }
+
+    .cloud-magic-btn:hover:not(:disabled) {
+      color: var(--text-primary);
+    }
+
+    .cloud-recovery-box {
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: rgba(11, 13, 17, 0.86);
+      border: 1px solid var(--strain-border);
+      margin-bottom: 12px;
+    }
+
+    .cloud-recovery-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .cloud-recovery-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .cloud-signed-in-footer {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+    }
   </style>
 </head>
 <body>
@@ -1746,18 +1908,51 @@
         <!-- Signed-out View -->
         <div id="cloud-signed-out-view">
           <div id="cloud-signed-out-controls">
-            <div class="field-group" style="margin-bottom:10px;">
-              <label class="field-label" for="cloud-email-input">Email Address</label>
-              <input type="email" id="cloud-email-input" class="text-input" placeholder="you@example.com" autocomplete="email" onkeydown="if(event.key==='Enter'){event.preventDefault();cloudSignInEmail();}" />
+            <div class="cloud-mode-toggle" role="tablist" aria-label="Account mode">
+              <button type="button" id="cloud-mode-signin" class="cloud-mode-btn active" role="tab" aria-selected="true" onclick="setCloudAuthMode('signin')">Sign In</button>
+              <button type="button" id="cloud-mode-signup" class="cloud-mode-btn" role="tab" aria-selected="false" onclick="setCloudAuthMode('signup')">Create Account</button>
             </div>
-            <button id="cloud-email-btn" class="btn btn-strain btn-full" onclick="cloudSignInEmail()">
-              Email me a sign-in link
+
+            <form id="cloud-password-form" autocomplete="on" onsubmit="event.preventDefault(); cloudSubmitPasswordAuth();" novalidate>
+              <div class="field-group" style="margin-bottom:10px;">
+                <label class="field-label" for="cloud-email-input">Email Address</label>
+                <input type="email" id="cloud-email-input" name="email" class="text-input" placeholder="you@example.com" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" />
+              </div>
+
+              <div class="field-group" style="margin-bottom:12px;">
+                <div class="cloud-field-header">
+                  <label class="field-label" for="cloud-password-input">Password</label>
+                  <button type="button" id="cloud-forgot-btn" class="cloud-inline-link" onclick="cloudResetPassword()">Forgot / Set Password</button>
+                </div>
+                <div class="cloud-password-wrap">
+                  <input type="password" id="cloud-password-input" name="password" class="text-input cloud-password-input" placeholder="Enter your password" autocomplete="current-password" minlength="6" />
+                  <button type="button" id="cloud-password-toggle" class="cloud-password-toggle" onclick="toggleCloudPasswordVisibility('cloud-password-input', 'cloud-password-toggle')" aria-label="Show password" aria-pressed="false" title="Show password">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                  </button>
+                </div>
+                <div id="cloud-password-hint" class="cloud-field-hint hidden">Minimum 6 characters</div>
+              </div>
+
+              <button type="submit" id="cloud-password-submit-btn" class="btn btn-strain btn-full">
+                Sign In
+              </button>
+            </form>
+
+            <button type="button" id="cloud-email-btn" class="btn btn-glass btn-full cloud-magic-btn" onclick="cloudSignInEmail()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="3"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <span>Email me a sign-in link</span>
             </button>
 
             <div class="cloud-divider"><span>or</span></div>
 
             <div class="cloud-oauth-stack">
-              <button id="cloud-google-btn" class="btn btn-glass btn-full" onclick="cloudSignInOAuth('google')">
+              <button type="button" id="cloud-google-btn" class="btn btn-glass btn-full" onclick="cloudSignInOAuth('google')">
                 <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="#4285F4" d="M21.8 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.5c-.2 1.3-1 2.4-2.1 3.1v2.6h3.4c2-1.8 3-4.5 3-7.6z"/>
                   <path fill="#34A853" d="M12 22c2.8 0 5.1-.9 6.8-2.5l-3.4-2.6c-.9.6-2.1 1-3.4 1-2.6 0-4.9-1.8-5.7-4.2H2.8v2.7C4.5 19.7 8 22 12 22z"/>
@@ -1766,7 +1961,7 @@
                 </svg>
                 <span>Continue with Google</span>
               </button>
-              <button id="cloud-apple-btn" class="btn btn-glass btn-full" onclick="cloudSignInOAuth('apple')">
+              <button type="button" id="cloud-apple-btn" class="btn btn-glass btn-full" onclick="cloudSignInOAuth('apple')">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M16.37 12.63c-.02-2.16 1.77-3.2 1.85-3.25-1.01-1.48-2.58-1.68-3.13-1.7-1.32-.14-2.6.79-3.27.79-.68 0-1.72-.77-2.83-.75-1.45.02-2.79.85-3.54 2.15-1.52 2.63-.39 6.51 1.08 8.64.72 1.04 1.58 2.21 2.71 2.17 1.09-.04 1.51-.7 2.83-.7 1.31 0 1.69.7 2.84.68 1.18-.02 1.92-1.06 2.63-2.11.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.35-.9-2.37-3.46zM14.23 6.26c.6-.73 1-1.74.89-2.76-.86.04-1.92.58-2.53 1.3-.55.64-1.04 1.68-.91 2.67.97.07 1.95-.49 2.55-1.21z"/>
                 </svg>
@@ -1789,11 +1984,34 @@
             </div>
           </div>
 
+          <div id="cloud-recovery-panel" class="cloud-recovery-box hidden">
+            <div class="cloud-recovery-title">Set Your Password</div>
+            <div class="cloud-recovery-sub">Choose a password (6+ characters) so you can sign in directly inside your Home Screen app.</div>
+            <form id="cloud-new-password-form" autocomplete="on" onsubmit="event.preventDefault(); cloudSaveNewPassword();" novalidate>
+              <div class="cloud-password-wrap" style="margin-bottom:10px;">
+                <input type="password" id="cloud-new-password-input" name="new-password" class="text-input cloud-password-input" placeholder="New password (6+ characters)" autocomplete="new-password" minlength="6" />
+                <button type="button" id="cloud-new-password-toggle" class="cloud-password-toggle" onclick="toggleCloudPasswordVisibility('cloud-new-password-input', 'cloud-new-password-toggle')" aria-label="Show password" aria-pressed="false" title="Show password">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="grid-2">
+                <button type="submit" id="cloud-save-password-btn" class="btn btn-strain">Save Password</button>
+                <button type="button" id="cloud-cancel-password-btn" class="btn btn-glass" onclick="cloudCloseSetPasswordPanel()">Cancel</button>
+              </div>
+            </form>
+          </div>
+
           <div id="cloud-signed-in-message" class="cloud-banner hidden"></div>
 
           <div class="grid-2">
             <button id="cloud-sync-now-btn" class="btn btn-strain" onclick="cloudSyncNow()">Sync now</button>
             <button id="cloud-sign-out-btn" class="btn btn-glass" onclick="cloudSignOut()">Sign out</button>
+          </div>
+          <div class="cloud-signed-in-footer">
+            <button type="button" id="cloud-open-password-btn" class="cloud-inline-link" onclick="cloudOpenSetPasswordPanel()">Set or change password</button>
           </div>
           <p class="cloud-offline-note">Signing out keeps all data on this device.</p>
         </div>
@@ -5294,13 +5512,20 @@
     let cloudSyncInitialized = false;
     let cloudSyncStatusSubscribed = false;
     let cloudSyncBusyAction = false;
+    let cloudAuthMode = 'signin'; // 'signin' | 'signup'
+    let cloudManualPasswordPanel = false;
+    let cloudSignedInBanner = { text: '', kind: '' };
     let cloudAuthFeedback = { text: '', kind: '' }; // kind: '' | 'info' | 'success' | 'error'
     let cloudSyncState = {
       state: 'signed-out', // 'signed-out' | 'syncing' | 'synced' | 'offline' | 'error'
       user: null,
       lastSyncedAt: null,
-      message: ''
+      message: '',
+      passwordRecovery: false
     };
+
+    const CLOUD_EYE_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const CLOUD_EYE_OFF_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>';
 
     function isCloudConfigured() {
       const cfg = window.APEX_CLOUD_CONFIG;
@@ -5348,9 +5573,30 @@
       renderCloudSyncUI();
     }
 
+    function setCloudAuthMode(mode) {
+      const next = mode === 'signup' ? 'signup' : 'signin';
+      if (cloudAuthMode === next) return;
+      cloudAuthMode = next;
+      cloudAuthFeedback = { text: '', kind: '' };
+      renderCloudSyncUI();
+    }
+
+    function toggleCloudPasswordVisibility(inputId, btnId) {
+      const input = document.getElementById(inputId);
+      const btn = document.getElementById(btnId);
+      if (!input || !btn) return;
+      const revealing = input.type === 'password';
+      input.type = revealing ? 'text' : 'password';
+      btn.setAttribute('aria-pressed', revealing ? 'true' : 'false');
+      btn.setAttribute('aria-label', revealing ? 'Hide password' : 'Show password');
+      btn.title = revealing ? 'Hide password' : 'Show password';
+      btn.innerHTML = revealing ? CLOUD_EYE_OFF_SVG : CLOUD_EYE_SVG;
+    }
+
     function handleCloudStatusUpdate(status) {
       if (!status || typeof status !== 'object') return;
       const prevState = cloudSyncState.state;
+      const prevRecovery = Boolean(cloudSyncState.passwordRecovery);
       const nextState = status.state || 'signed-out';
       const fallbackUser = (window.ApexSync && typeof window.ApexSync.getUser === 'function')
         ? window.ApexSync.getUser()
@@ -5361,18 +5607,26 @@
       const nextLastSynced = status.lastSyncedAt !== undefined
         ? status.lastSyncedAt
         : (nextState === 'signed-out' ? null : cloudSyncState.lastSyncedAt);
+      const nextRecovery = nextState === 'signed-out'
+        ? false
+        : (status.passwordRecovery !== undefined ? Boolean(status.passwordRecovery) : prevRecovery);
 
       cloudSyncState = {
         state: nextState,
         user: nextUser || null,
         lastSyncedAt: nextLastSynced || null,
-        message: status.message || ''
+        message: status.message || '',
+        passwordRecovery: nextRecovery
       };
 
       if (cloudSyncState.user) {
         cloudAuthFeedback = { text: '', kind: '' };
-      } else if (nextState === 'error' && cloudSyncState.message) {
-        cloudAuthFeedback = { text: cloudSyncState.message, kind: 'error' };
+      } else {
+        cloudManualPasswordPanel = false;
+        cloudSignedInBanner = { text: '', kind: '' };
+        if (nextState === 'error' && cloudSyncState.message) {
+          cloudAuthFeedback = { text: cloudSyncState.message, kind: 'error' };
+        }
       }
 
       if (nextState !== 'syncing') {
@@ -5380,6 +5634,10 @@
       }
 
       renderCloudSyncUI();
+
+      if (nextRecovery && !prevRecovery && cloudSyncState.user && typeof switchTab === 'function') {
+        switchTab('settings');
+      }
 
       if (nextState === 'error' && cloudSyncState.message && prevState !== 'error') {
         showToast(cloudSyncState.message);
@@ -5426,7 +5684,7 @@
       }
       cloudSyncLoadPromise = new Promise((resolve, reject) => {
         const script = document.createElement('script');
-        script.src = 'cloud-sync.js?v=2';
+        script.src = 'cloud-sync.js?v=3';
         script.async = true;
         script.onload = () => {
           subscribeAndInitCloudSync().then(resolve).catch(err => {
@@ -5460,13 +5718,26 @@
       const signedOutView = document.getElementById('cloud-signed-out-view');
       const signedOutControls = document.getElementById('cloud-signed-out-controls');
       const signedInView = document.getElementById('cloud-signed-in-view');
+      const modeSigninBtn = document.getElementById('cloud-mode-signin');
+      const modeSignupBtn = document.getElementById('cloud-mode-signup');
       const emailInput = document.getElementById('cloud-email-input');
+      const passwordInput = document.getElementById('cloud-password-input');
+      const passwordToggle = document.getElementById('cloud-password-toggle');
+      const passwordHint = document.getElementById('cloud-password-hint');
+      const forgotBtn = document.getElementById('cloud-forgot-btn');
+      const passwordSubmitBtn = document.getElementById('cloud-password-submit-btn');
       const emailBtn = document.getElementById('cloud-email-btn');
       const googleBtn = document.getElementById('cloud-google-btn');
       const appleBtn = document.getElementById('cloud-apple-btn');
       const userEmailEl = document.getElementById('cloud-user-email');
       const stateTextEl = document.getElementById('cloud-sync-state-text');
       const lastSyncedEl = document.getElementById('cloud-last-synced');
+      const recoveryPanel = document.getElementById('cloud-recovery-panel');
+      const newPasswordInput = document.getElementById('cloud-new-password-input');
+      const newPasswordToggle = document.getElementById('cloud-new-password-toggle');
+      const savePasswordBtn = document.getElementById('cloud-save-password-btn');
+      const cancelPasswordBtn = document.getElementById('cloud-cancel-password-btn');
+      const openPasswordBtn = document.getElementById('cloud-open-password-btn');
       const signedInMsgEl = document.getElementById('cloud-signed-in-message');
       const syncNowBtn = document.getElementById('cloud-sync-now-btn');
       const signOutBtn = document.getElementById('cloud-sign-out-btn');
@@ -5500,8 +5771,27 @@
         if (stateTextEl) stateTextEl.textContent = meta.label;
         if (lastSyncedEl) lastSyncedEl.textContent = `Last synced: ${formatLastSynced(cloudSyncState.lastSyncedAt)}`;
 
+        const showRecovery = Boolean(cloudSyncState.passwordRecovery || cloudManualPasswordPanel);
+        if (recoveryPanel) recoveryPanel.classList.toggle('hidden', !showRecovery);
+        if (newPasswordInput) newPasswordInput.disabled = cloudSyncBusyAction;
+        if (newPasswordToggle) newPasswordToggle.disabled = cloudSyncBusyAction;
+        if (savePasswordBtn) savePasswordBtn.disabled = cloudSyncBusyAction;
+        if (cancelPasswordBtn) cancelPasswordBtn.disabled = cloudSyncBusyAction;
+        if (openPasswordBtn) {
+          openPasswordBtn.classList.toggle('hidden', showRecovery);
+          openPasswordBtn.disabled = cloudSyncBusyAction;
+        }
+
         if (signedInMsgEl) {
-          if (cloudSyncState.message) {
+          if (cloudSignedInBanner.text) {
+            const bKind = cloudSignedInBanner.kind === 'error'
+              ? 'banner-error'
+              : cloudSignedInBanner.kind === 'success'
+                ? 'banner-success'
+                : 'banner-info';
+            signedInMsgEl.textContent = cloudSignedInBanner.text;
+            signedInMsgEl.className = `cloud-banner ${bKind}`;
+          } else if (cloudSyncState.message) {
             signedInMsgEl.textContent = cloudSyncState.message;
             signedInMsgEl.className = `cloud-banner ${syncStatus === 'error' ? 'banner-error' : 'banner-info'}`;
           } else {
@@ -5546,9 +5836,37 @@
         }
       }
 
+      const isSignup = cloudAuthMode === 'signup';
+      if (modeSigninBtn) {
+        modeSigninBtn.classList.toggle('active', !isSignup);
+        modeSigninBtn.setAttribute('aria-selected', !isSignup ? 'true' : 'false');
+      }
+      if (modeSignupBtn) {
+        modeSignupBtn.classList.toggle('active', isSignup);
+        modeSignupBtn.setAttribute('aria-selected', isSignup ? 'true' : 'false');
+      }
+      if (passwordInput) {
+        const targetAc = isSignup ? 'new-password' : 'current-password';
+        if (passwordInput.getAttribute('autocomplete') !== targetAc) {
+          passwordInput.setAttribute('autocomplete', targetAc);
+        }
+        passwordInput.placeholder = isSignup ? 'At least 6 characters' : 'Enter your password';
+      }
+      if (passwordHint) passwordHint.classList.toggle('hidden', !isSignup);
+      if (forgotBtn) forgotBtn.classList.toggle('hidden', isSignup);
+      if (passwordSubmitBtn) {
+        passwordSubmitBtn.textContent = isSignup ? 'Create Account' : 'Sign In';
+      }
+
       const disableControls = !configured || cloudSyncBusyAction;
       if (signedOutControls) signedOutControls.classList.toggle('cloud-controls-disabled', !configured);
+      if (modeSigninBtn) modeSigninBtn.disabled = disableControls;
+      if (modeSignupBtn) modeSignupBtn.disabled = disableControls;
       if (emailInput) emailInput.disabled = disableControls;
+      if (passwordInput) passwordInput.disabled = disableControls;
+      if (passwordToggle) passwordToggle.disabled = disableControls;
+      if (forgotBtn) forgotBtn.disabled = disableControls;
+      if (passwordSubmitBtn) passwordSubmitBtn.disabled = disableControls;
       if (emailBtn) emailBtn.disabled = disableControls;
       if (googleBtn) googleBtn.disabled = disableControls;
       if (appleBtn) appleBtn.disabled = disableControls;
@@ -5569,6 +5887,164 @@
       }
     }
 
+    async function cloudSubmitPasswordAuth() {
+      if (!isCloudConfigured()) {
+        showToast('Cloud sync not configured yet');
+        return;
+      }
+      const emailInput = document.getElementById('cloud-email-input');
+      const passwordInput = document.getElementById('cloud-password-input');
+      const email = emailInput ? emailInput.value.trim() : '';
+      const password = passwordInput ? passwordInput.value : '';
+      const isSignup = cloudAuthMode === 'signup';
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setCloudFeedback('Enter a valid email address.', 'error');
+        showToast('Enter a valid email address');
+        if (emailInput) emailInput.focus();
+        return;
+      }
+      if (!password) {
+        setCloudFeedback('Enter your password.', 'error');
+        showToast('Enter your password');
+        if (passwordInput) passwordInput.focus();
+        return;
+      }
+      if (isSignup && password.length < 6) {
+        setCloudFeedback('Password must be at least 6 characters.', 'error');
+        showToast('Password must be at least 6 characters');
+        if (passwordInput) passwordInput.focus();
+        return;
+      }
+
+      cloudSyncBusyAction = true;
+      setCloudFeedback(isSignup ? 'Creating account…' : 'Signing in…', 'info');
+      try {
+        const sync = await ensureCloudSyncLoaded();
+        cloudSyncBusyAction = true;
+        renderCloudSyncUI();
+        const res = isSignup
+          ? await sync.signUpWithPassword(email, password)
+          : await sync.signInWithPassword(email, password);
+        if (res && res.error) {
+          throw (res.error instanceof Error ? res.error : new Error(res.error.message || String(res.error)));
+        }
+        cloudSyncBusyAction = false;
+        if (passwordInput) passwordInput.value = '';
+
+        if (isSignup && res && res.alreadyExists) {
+          setCloudFeedback('An account with this email already exists. Switch to Sign In or tap "Forgot / Set Password".', 'info');
+          showToast('Account already exists');
+        } else if (isSignup && res && res.needsEmailConfirmation) {
+          setCloudFeedback(`Account created for ${email}. Check your inbox to confirm your email, then return here to sign in.`, 'success');
+          showToast('Check your email to confirm');
+        } else if (cloudSyncState.user) {
+          renderCloudSyncUI();
+          showToast(isSignup ? 'Account created & syncing' : 'Signed in & syncing');
+        } else {
+          renderCloudSyncUI();
+        }
+      } catch (err) {
+        cloudSyncBusyAction = false;
+        const msg = (err && err.message) || (isSignup ? 'Could not create account' : 'Could not sign in');
+        setCloudFeedback(msg, 'error');
+        showToast(msg);
+      }
+    }
+
+    async function cloudResetPassword() {
+      if (!isCloudConfigured()) {
+        showToast('Cloud sync not configured yet');
+        return;
+      }
+      const emailInput = document.getElementById('cloud-email-input');
+      const email = emailInput ? emailInput.value.trim() : '';
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setCloudFeedback('Enter your email address above first, then tap "Forgot / Set Password".', 'error');
+        showToast('Enter your email address first');
+        if (emailInput) emailInput.focus();
+        return;
+      }
+      cloudSyncBusyAction = true;
+      setCloudFeedback('Sending password reset link…', 'info');
+      try {
+        const sync = await ensureCloudSyncLoaded();
+        cloudSyncBusyAction = true;
+        renderCloudSyncUI();
+        const res = await sync.resetPassword(email);
+        if (res && res.error) {
+          throw (res.error instanceof Error ? res.error : new Error(res.error.message || String(res.error)));
+        }
+        cloudSyncBusyAction = false;
+        if (cloudSyncState.state === 'error') {
+          const msg = cloudSyncState.message || 'Could not send password reset link';
+          setCloudFeedback(msg, 'error');
+        } else {
+          setCloudFeedback(`Password reset link sent to ${email}. Open it to set a password, then sign in right inside the app.`, 'success');
+          showToast('Password reset link sent');
+        }
+      } catch (err) {
+        cloudSyncBusyAction = false;
+        const msg = (err && err.message) || 'Could not send password reset link';
+        setCloudFeedback(msg, 'error');
+        showToast(msg);
+      }
+    }
+
+    function cloudOpenSetPasswordPanel() {
+      cloudManualPasswordPanel = true;
+      cloudSignedInBanner = { text: '', kind: '' };
+      renderCloudSyncUI();
+      const input = document.getElementById('cloud-new-password-input');
+      if (input) input.focus();
+    }
+
+    function cloudCloseSetPasswordPanel() {
+      cloudManualPasswordPanel = false;
+      cloudSyncState.passwordRecovery = false;
+      cloudSignedInBanner = { text: '', kind: '' };
+      const input = document.getElementById('cloud-new-password-input');
+      if (input) input.value = '';
+      renderCloudSyncUI();
+    }
+
+    async function cloudSaveNewPassword() {
+      const input = document.getElementById('cloud-new-password-input');
+      const newPwd = input ? input.value : '';
+      if (newPwd.length < 6) {
+        cloudSignedInBanner = { text: 'Password must be at least 6 characters.', kind: 'error' };
+        renderCloudSyncUI();
+        showToast('Password must be at least 6 characters');
+        if (input) input.focus();
+        return;
+      }
+      cloudSyncBusyAction = true;
+      cloudSignedInBanner = { text: 'Saving password…', kind: 'info' };
+      renderCloudSyncUI();
+      try {
+        const sync = window.ApexSync ? await subscribeAndInitCloudSync() : await ensureCloudSyncLoaded();
+        cloudSyncBusyAction = true;
+        renderCloudSyncUI();
+        const res = await sync.updatePassword(newPwd);
+        if (res && res.error) {
+          throw (res.error instanceof Error ? res.error : new Error(res.error.message || String(res.error)));
+        }
+        cloudSyncBusyAction = false;
+        cloudManualPasswordPanel = false;
+        cloudSyncState.passwordRecovery = false;
+        if (input) input.value = '';
+        cloudSignedInBanner = { text: 'Password saved — you can now sign in with email and password inside your Home Screen app.', kind: 'success' };
+        renderCloudSyncUI();
+        showToast('Password saved');
+      } catch (err) {
+        cloudSyncBusyAction = false;
+        const msg = (err && err.message) || 'Could not update password';
+        cloudSignedInBanner = { text: msg, kind: 'error' };
+        renderCloudSyncUI();
+        showToast(msg);
+      }
+    }
+
     async function cloudSignInEmail() {
       if (!isCloudConfigured()) {
         showToast('Cloud sync not configured yet');
@@ -5577,6 +6053,7 @@
       const input = document.getElementById('cloud-email-input');
       const email = input ? input.value.trim() : '';
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setCloudFeedback('Enter a valid email address.', 'error');
         showToast('Enter a valid email address');
         if (input) input.focus();
         return;
@@ -5643,6 +6120,7 @@
     async function cloudSyncNow() {
       if (!cloudSyncState.user) return;
       cloudSyncBusyAction = true;
+      cloudSignedInBanner = { text: '', kind: '' };
       renderCloudSyncUI();
       try {
         const sync = window.ApexSync ? await subscribeAndInitCloudSync() : await ensureCloudSyncLoaded();
@@ -5678,8 +6156,10 @@
         return;
       }
       cloudSyncBusyAction = false;
+      cloudManualPasswordPanel = false;
+      cloudSignedInBanner = { text: '', kind: '' };
       cloudAuthFeedback = { text: '', kind: '' };
-      handleCloudStatusUpdate({ state: 'signed-out', user: null, lastSyncedAt: null, message: '' });
+      handleCloudStatusUpdate({ state: 'signed-out', user: null, lastSyncedAt: null, message: '', passwordRecovery: false });
       showToast('Signed out — local data kept');
     }
 
