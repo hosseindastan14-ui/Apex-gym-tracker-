@@ -5426,7 +5426,7 @@
       }
       cloudSyncLoadPromise = new Promise((resolve, reject) => {
         const script = document.createElement('script');
-        script.src = 'cloud-sync.js';
+        script.src = 'cloud-sync.js?v=2';
         script.async = true;
         script.onload = () => {
           subscribeAndInitCloudSync().then(resolve).catch(err => {

@@ -922,7 +922,7 @@
   async function loadSupabaseClient(cfg) {
     var clientOptions = {
       auth: {
-        flowType: 'pkce',
+        flowType: 'implicit',
         autoRefreshToken: true,
         persistSession: true,
         detectSessionInUrl: false
@@ -983,12 +983,20 @@
           var exRes = await client.auth.exchangeCodeForSession(qMap.code);
           if (exRes && exRes.error) {
             stripAuthParamsFromUrl();
-            return { errorMessage: exRes.error.message || 'Authentication failed' };
+            var rawErr = exRes.error.message || 'Authentication failed';
+            if (/code verifier/i.test(rawErr)) {
+              return { errorMessage: 'This sign-in link expired or was opened in a different browser. Please request a fresh sign-in link.' };
+            }
+            return { errorMessage: rawErr };
           }
         }
       } catch (e) {
         stripAuthParamsFromUrl();
-        return { errorMessage: (e && e.message) ? e.message : 'Authentication failed' };
+        var caughtErr = (e && e.message) ? e.message : 'Authentication failed';
+        if (/code verifier/i.test(caughtErr)) {
+          return { errorMessage: 'This sign-in link expired or was opened in a different browser. Please request a fresh sign-in link.' };
+        }
+        return { errorMessage: caughtErr };
       }
       stripAuthParamsFromUrl();
       return { errorMessage: '' };
